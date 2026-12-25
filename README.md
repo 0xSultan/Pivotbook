@@ -8,6 +8,7 @@ Start from a host, user, IP, process, hash, cloud account, or from a MITRE ATT&C
 
 - 123 queries for Windows, Active Directory, Linux, Kubernetes, web logs, Entra ID and Azure
 - Paste the index list or one event from Kibana and the setup fills itself
+- Paste the event types your SIEM holds and each query says if it can answer, with a list of what to turn on
 - Field names and indexes you can change to match your data
 - Case log and findings timeline, with export
 - Runs in the browser. Nothing you type is sent anywhere
