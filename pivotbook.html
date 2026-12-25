@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P8yAw+8hJNWWpzE0uyTTjk80IAWoTieVXAjYczoLh5Q='; style-src 'sha256-pj4W+ZktW0iBw8iNufaiz3CGLNgwx42sapvbpACNxI0='; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SE40nXDeO/qoq1ahTdTrYLNBoDFYMmBPSJbh5wZEXFw='; style-src 'sha256-PTNom7dcSzUBX3WBJ4v+zMiMbTy7HilWaSoldmun+wI='; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Pivotbook</title>
 <meta name="description" content="Investigation questions for Kibana: ready ES|QL and KQL queries for what you have in hand, a case log and a findings timeline. Runs entirely in your browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181d'/%3E%3Cpath d='M9 22V10h7.2a4.2 4.2 0 0 1 0 8.4H12.6V22z' fill='%23fff'/%3E%3C/svg%3E">
@@ -288,8 +288,11 @@ h2.caps { color: var(--accent-ink); }
 /* Coverage: the state of a question on its card, and the Coverage page. */
 .chip.partial { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
 .chip.blind { color: var(--ink); background: var(--chip-bg); border-color: var(--gap); }
-.card-cov { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); } .card-cov.partial, .card-cov.blind { color: var(--ink); }
-.card-cov.partial { border-left: 3px solid var(--warn); padding-left: 9px; } .card-cov.blind { border-left: 3px solid var(--gap); padding-left: 9px; }
+.card-cov { margin: -4px 18px 10px; font-size: 12.5px; color: var(--muted); }
+.card.open > .card-cov { margin-top: 0; }
+.card-cov.partial, .card-cov.blind { font-size: 13px; padding: 6px 10px; border-radius: 4px; border: 1px solid var(--line2); background: var(--soft); color: var(--ink); }
+.card-cov.partial { background: var(--amber-bg); border-color: var(--amber-line); color: var(--warn-ink); }
+.card-cov + .card-tech { margin-top: -4px; }
 .cov-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 6px; max-width: 900px; }
 .cov-tile { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; box-shadow: 0 1px 2px var(--lift); }
 .cov-tile b { display: block; font-size: 30px; font-weight: 600; line-height: 1.1; } .cov-tile span { display: block; font-weight: 600; margin-top: 2px; } .cov-tile small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
@@ -319,7 +322,7 @@ h2.sec { margin-top: 30px; }
   'use strict';
   var PB = root.PB = root.PB || {};
   PB.APP_NAME = 'Pivotbook';
-  PB.VERSION = '0.10.2';
+  PB.VERSION = '0.11.0';
   PB.content = PB.content || {};
   // The theme a person picked is put on the page before anything is drawn. With none picked, the page follows the system.
   try {
@@ -1389,8 +1392,11 @@ PB.BUILD = 'offline';
     }
     var cloud = !!(kind.signin || kind.audit || kind.activity || kind.graph || kind.resource);
     if (cloud) { src.signin = at('signin'); src.signinfail = at('signin'); src.audit = at('audit'); src.activity = at('activity'); src.graph = at('graph'); src.resource = at('resource'); }
+    // Known logs, and no Windows log among them: the Windows sources of the profile would point at indexes this case does not have.
+    var noWindows = !preset && Object.keys(src).some(function (k) { return src[k]; });
+    if (noWindows) WINDOWS_SOURCES.concat(['sysmon', 'script', 'defender']).forEach(function (k) { src[k] = ''; });
     var found = Object.keys(src).filter(function (k) { return src[k]; });
-    return { preset: preset, sources: src, filters: filters, fields: fields, cloud: cloud, indexPattern: families.slice(0, 20).join(','), found: found, unknown: unknown.slice(0, 200) };
+    return { noWindows: noWindows, preset: preset, sources: src, filters: filters, fields: fields, cloud: cloud, indexPattern: families.slice(0, 20).join(','), found: found, unknown: unknown.slice(0, 200) };
   }
 
   /* ---------- one event ---------- */
@@ -5849,6 +5855,14 @@ PB.BUILD = 'offline';
     'the Kubernetes audit log': { label: 'Kubernetes audit log', scope: 'Each cluster', volume: 'High', make: 'An audit policy on the API server, or the control plane audit log of the managed service.', ship: 'Ship the audit log, or the diagnostic category kube-audit.' },
     'Graph API activity logs': { label: 'Graph API activity logs', scope: 'The tenant', volume: 'High', make: 'Entra ID diagnostic settings: MicrosoftGraphActivityLogs.', ship: 'Send them to the SIEM through an event hub or the integration.' }
   };
+  /* Events named by their action, where the collector writes no event code. */
+  var DEFEND = 'Elastic Defend policy: turn on ', LXALL = 'Every Linux host';
+  var ACTIONS = {};
+  [{ id: 'lxexec', codes: ['execve', 'executed'], label: 'Linux commands run', rare: false, scope: LXALL, volume: 'High', make: 'auditd rule: -a always,exit -F arch=b64 -S execve -k exec. An EDR or eBPF process feed covers the same ground.', ship: 'Ship the audit log.' },
+    { id: 'dfnet', codes: ['connection_attempted', 'connection_accepted'], label: 'Network events from Elastic Defend', rare: false, scope: 'Every host with the agent', volume: 'High', make: DEFEND + 'Network events.', ship: '' },
+    { id: 'dfdns', codes: ['lookup_requested', 'lookup_result'], label: 'DNS events from Elastic Defend', rare: false, scope: 'Every Windows host with the agent', volume: 'High', make: DEFEND + 'DNS events.', ship: '' },
+    { id: 'dffile', codes: ['creation'], label: 'File events from Elastic Defend', rare: false, scope: 'Every host with the agent', volume: 'High', make: DEFEND + 'File events.', ship: '' }
+  ].forEach(function (a) { a.known = true; a.fam = 'action'; a.everyHost = true; a.codes.forEach(function (c) { ACTIONS[c] = a; }); });
   var byKey = {};
   LIST.forEach(function (s) { s.known = true; s.everyHost = s.scope === ALL; s.codes.forEach(function (c) { byKey[s.fam + ':' + c] = s; }); });
 
@@ -5877,6 +5891,7 @@ PB.BUILD = 'offline';
     }
     var s = byKey[fam + ':' + c];
     if (s) return s;
+    if (ACTIONS[c]) return ACTIONS[c];
     if (!/^\d+$/.test(c)) return { id: 'action:' + c, known: true, codes: [c], label: 'Events with the action ' + c, rare: false, scope: '', volume: '',
       make: 'Written by the agent that fills this index. Turn on that event type in its policy.', ship: '' };
     return { id: fam + ':' + c, known: false, codes: [c], label: 'Event ' + c, rare: true, scope: '', volume: '', make: 'Not in the list of known events. Check the audit policy or the provider that writes it.', ship: '' };
@@ -6034,6 +6049,7 @@ PB.BUILD = 'offline';
         var sh = 0, of = 0;
         x.rows.forEach(function (r) { if (x.sig.codes.indexOf(r.what) >= 0) sh = Math.max(sh, r.hosts); });
         rows.forEach(function (r) { if (x.rows.some(function (y) { return y.idx === r.idx; })) of = Math.max(of, r.hosts); });
+        of = Math.max(of, n.fleet || 0); // the hosts of this kind that send any host log, not only this one
         if (!x.sig.rare && !x.sig.always && x.sig.everyHost && sh && of >= 4 && sh * 2 < of) out.narrow.push({ sig: x.sig, hosts: sh, of: of });
         var exact = x.rows.filter(function (r) { return keys.indexOf(r.what) >= 0; });
         (exact.length ? exact : []).forEach(function (r) { if (used.indexOf(r) < 0) used.push(r); });
@@ -6046,7 +6062,9 @@ PB.BUILD = 'offline';
     }
     used.forEach(function (r) { out.events += r.events; out.hosts = Math.max(out.hosts, r.hosts); });
     rows.forEach(function (r) { if (used.some(function (y) { return y.idx === r.idx; })) out.of = Math.max(out.of, r.hosts); });
-    if (cov.cols && out.events) {
+    if (keys.length) out.of = Math.max(out.of, n.fleet || 0);
+    // a column is judged only on the event types the question names: over a whole index the share says nothing
+    if (cov.cols && out.events && keys.length) {
       [['cmd', 'the command line'], ['parent', 'the parent process'], ['hash', 'the file hash']].forEach(function (c) {
         if (!n[c[0]]) return;
         var filled = 0; used.forEach(function (r) { filled += r[c[0]]; });
@@ -6057,12 +6075,14 @@ PB.BUILD = 'offline';
       out.state = 'partial';
       var parts = [];
       if (out.gaps.length) parts.push('Not seen: ' + names(out.gaps) + '. ' + tail(out.gaps).replace('An empty result', 'An empty result for that part'));
-      out.narrow.forEach(function (x) { parts.push(cap(names([x.sig])) + ': on ' + x.hosts + ' of the ' + x.of + ' hosts that send this log. The others are blind for it.'); });
+      out.narrow.forEach(function (x) { parts.push(cap(names([x.sig])) + ': on ' + x.hosts + ' of ' + x.of + ' hosts. The others are blind for it.'); });
       if (out.thin.length) parts.push(cap(listOf(out.thin)) + (out.thin.length === 1 ? ' is' : ' are') + ' empty on the events it reads, so that part of the result will be blank.');
       out.why = parts.join(' ');
       return out;
     }
-    out.why = out.events ? 'Seen: ' + plural(out.events, 'event', 'events') + (out.hosts ? ' on ' + (out.of > out.hosts ? out.hosts + ' of the ' + out.of + ' hosts that send this log' : plural(out.hosts, 'host', 'hosts')) : '') + '.' : 'Its source was seen. The events it reads are rare and none was written in the window that was checked.';
+    var where = out.hosts ? ' on ' + (out.of > out.hosts ? out.hosts + ' of ' + out.of + ' hosts' : plural(out.hosts, 'host', 'hosts')) : '';
+    if (!keys.length) out.why = 'Its index holds ' + plural(out.events, 'event', 'events') + where + '. Not judged by event type.';
+    else out.why = out.events ? 'Seen: ' + plural(out.events, 'event', 'events') + where + '.' : 'Its log arrives. The events it reads are rare and none was written in the window that was checked.';
     return out;
   }
   function names(sigs) {
@@ -6094,10 +6114,20 @@ PB.BUILD = 'offline';
   function summary(profile, cov, evidence) {
     var C = PB.content, out = { list: [], total: { ready: 0, partial: 0, blind: 0 }, tactics: [], gaps: [] };
     var ev = evidence || {};
+    // how many hosts of each kind send any host log: an event seen on few of them leaves the rest blind
+    var src = (profile && profile.sources) || {}, fleet = { windows: 0, linux: 0 };
+    var most = function (keys) {
+      var m = 0;
+      ((cov && cov.rows) || []).forEach(function (r) { if (keys.some(function (k) { return covers((src[k] || {}).index, r.idx); })) m = Math.max(m, r.hosts); });
+      return m;
+    };
+    fleet.windows = most(['security', 'system', 'sysmon', 'process', 'logon', 'network', 'dns', 'file', 'registry', 'access', 'script', 'defender']);
+    fleet.linux = most(['lxauth', 'lxproc']);
     C.questions.forEach(function (q) {
       var kind = q.ev || 'windows';
       if (kind !== 'any' && ev[kind] === false) return;
-      var n = needs(q, profile), j = judge(n, cov);
+      var n = needs(q, profile); n.fleet = fleet[kind] || 0;
+      var j = judge(n, cov);
       out.list.push({ q: q, needs: n, j: j }); out.total[j.state]++;
     });
     (C.groupsOf ? C.groupsOf('tactic') : []).forEach(function (g) {
@@ -6515,7 +6545,7 @@ PB.BUILD = 'offline';
     if (!cov || !cov.rows || !cov.rows.length) return null;
     var p = s.profile, key = cov.at + '|' + cov.rows.length + '|' + JSON.stringify([p.sources, p.fields, p.indexPattern, p.evidence]);
     if (memo.key !== key) {
-      var sum = V.summary(p, cov, C.evidenceOf ? C.evidenceOf(p) : p.evidence), map = {};
+      var sum = V.summary(p, cov, p.evidence || C.evidenceOf(p)), map = {};
       sum.list.forEach(function (x) { map[x.q.id] = x.j; });
       memo = { key: key, out: { sum: sum, map: map, cov: cov } };
     }
@@ -8020,6 +8050,7 @@ PB.BUILD = 'offline';
     if (d.indexPattern) next.indexPattern = d.indexPattern;
     next.evidence = null; // the evidence ticks follow the sources again
     s.profile = PB.store.sanitizeProfile(next);
+    if (d.noWindows) s.profile.evidence.windows = false; // known logs, and no Windows log among them
     PB.store.saveLocal();
   }
   ui.binders['cov-paste'] = function (value) {
@@ -8077,9 +8108,9 @@ PB.BUILD = 'offline';
     var label = {};
     C.SOURCE_LABELS.concat(C.CLOUD_SOURCE_LABELS).forEach(function (x) { label[x[0]] = x[1]; });
     var has = d.found.map(function (k) { return label[k] || k; });
-    var lacks = Object.keys(d.sources).filter(function (k) { return !d.sources[k]; }).map(function (k) { return label[k] || k; });
+    var lacks = d.noWindows ? [] : Object.keys(d.sources).filter(function (k) { return !d.sources[k]; }).map(function (k) { return label[k] || k; });
     var preset = C.profiles.filter(function (x) { return x.id === d.preset; })[0];
-    ui.say('detect', 'Read ' + r.names.length + ' index names. ' + (preset ? 'Preset: ' + preset.preset + '. ' : 'No Windows log source was recognised, so those sources are as they were. ') +
+    ui.say('detect', 'Read ' + r.names.length + ' index names. ' + (preset ? 'Preset: ' + preset.preset + '. ' : 'No Windows log is among these indexes, so Windows hosts is unticked. If yours has another name, set it under Sources. ') +
       'Filled: ' + has.join(', ') + '.' + (lacks.length ? ' Not in this case: ' + lacks.join(', ') + '.' : '') + (d.cloud ? '' : ' No cloud logs.') + spanSaid + ' Check the profile on the right.');
     ui.render();
   };
