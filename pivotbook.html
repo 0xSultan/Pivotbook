@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c8PkXAP2v2Tn6uUSio2UJ9iE7uWDyLCp/zUepVeQaYk='; style-src 'sha256-fAxVkq+l6VypqMR5/1tFbIi27FKCAE+S9s6dBTZKd4M='; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P8yAw+8hJNWWpzE0uyTTjk80IAWoTieVXAjYczoLh5Q='; style-src 'sha256-pj4W+ZktW0iBw8iNufaiz3CGLNgwx42sapvbpACNxI0='; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Pivotbook</title>
 <meta name="description" content="Investigation questions for Kibana: ready ES|QL and KQL queries for what you have in hand, a case log and a findings timeline. Runs entirely in your browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181d'/%3E%3Cpath d='M9 22V10h7.2a4.2 4.2 0 0 1 0 8.4H12.6V22z' fill='%23fff'/%3E%3C/svg%3E">
@@ -15,19 +15,19 @@
 :root { color-scheme: light; --page: #f3f5f8; --bg: #fff; --ink: #16202c; --on-ink: #fff; --muted: #526074; --line: #d9dfe7; --line2: #c5cdd8; --line3: #e3e8ee;
   --soft: #f6f8fb; --softer: #fafbfd; --chip-bg: #edf1f6; --link: #1f5fa8; --link-hover: #143d6c; --ph: #6b7686; --off: #5f6b7a; --gap: #9aa4b2;
   --accent: #1f5fa8; --accent-hover: #184c88; --accent-soft: #e5eef9; --accent-ink: #143d6c; --on-accent: #fff; --bar: #14253b; --bar-ink: #fff; --bar-muted: #b9c6d8; --bar-line: #6ea8e8;
-  --good: #17603a; --good-bg: #e7f2eb; --good-line: #b9d8c6; --amber: #7a4a00; --amber-bg: #fbf1dc; --amber-line: #e6cf9c; --warn-ink: #5c3800; --bad: #9b1c1c;
+  --good: #17603a; --good-bg: #e7f2eb; --good-line: #b9d8c6; --amber: #7a4a00; --amber-bg: #fbf1dc; --amber-line: #e6cf9c; --warn-ink: #5c3800; --warn: #b9770e; --bad: #9b1c1c;
   --qv: #d8e6f7; --qm: #fbe7b8; --shadow: rgba(16, 24, 40, .14); --lift: rgba(16, 24, 40, .05); }
 /* The dark theme. It follows the system until a person picks one with the switch in the top bar. */
 :root[data-theme=dark] { color-scheme: dark; --page: #0d131b; --bg: #151d28; --ink: #e4e9f0; --on-ink: #0d131b; --muted: #9aa8bb; --line: #243041; --line2: #34435a; --line3: #1f2a39;
   --soft: #111923; --softer: #131b26; --chip-bg: #1d2836; --link: #a9cdf5; --link-hover: #cfe3fb; --ph: #7d8a9c; --off: #7d8a9c; --gap: #5a6779;
   --accent: #2f6fb7; --accent-hover: #265f9f; --accent-soft: #172a43; --accent-ink: #a9cdf5; --on-accent: #fff; --bar: #090e15; --bar-ink: #f1f4f8; --bar-muted: #93a3b8; --bar-line: #6ea8e8;
-  --good: #7fd1a0; --good-bg: #16301f; --good-line: #2a5a3c; --amber: #e8b65a; --amber-bg: #33270f; --amber-line: #5c4619; --warn-ink: #f3d79a; --bad: #f28b82;
+  --good: #7fd1a0; --good-bg: #16301f; --good-line: #2a5a3c; --amber: #e8b65a; --amber-bg: #33270f; --amber-line: #5c4619; --warn-ink: #f3d79a; --warn: #d9a441; --bad: #f28b82;
   --qv: #1f3a5c; --qm: #4a3a12; --shadow: rgba(0, 0, 0, .5); --lift: rgba(0, 0, 0, .25); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) { color-scheme: dark; --page: #0d131b; --bg: #151d28; --ink: #e4e9f0; --on-ink: #0d131b; --muted: #9aa8bb; --line: #243041; --line2: #34435a; --line3: #1f2a39;
     --soft: #111923; --softer: #131b26; --chip-bg: #1d2836; --link: #a9cdf5; --link-hover: #cfe3fb; --ph: #7d8a9c; --off: #7d8a9c; --gap: #5a6779;
     --accent: #2f6fb7; --accent-hover: #265f9f; --accent-soft: #172a43; --accent-ink: #a9cdf5; --on-accent: #fff; --bar: #090e15; --bar-ink: #f1f4f8; --bar-muted: #93a3b8; --bar-line: #6ea8e8;
-    --good: #7fd1a0; --good-bg: #16301f; --good-line: #2a5a3c; --amber: #e8b65a; --amber-bg: #33270f; --amber-line: #5c4619; --warn-ink: #f3d79a; --bad: #f28b82;
+    --good: #7fd1a0; --good-bg: #16301f; --good-line: #2a5a3c; --amber: #e8b65a; --amber-bg: #33270f; --amber-line: #5c4619; --warn-ink: #f3d79a; --warn: #d9a441; --bad: #f28b82;
     --qv: #1f3a5c; --qm: #4a3a12; --shadow: rgba(0, 0, 0, .5); --lift: rgba(0, 0, 0, .25); }
 }
 * { box-sizing: border-box; }
@@ -284,6 +284,31 @@ h2.caps { color: var(--accent-ink); }
 .fold-body > .intro:first-child { margin-top: 0; }
 .fold-body h3 { margin: 22px 0 4px; }
 .fold h2 { margin: 0; font-size: inherit; }
+
+/* Coverage: the state of a question on its card, and the Coverage page. */
+.chip.partial { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
+.chip.blind { color: var(--ink); background: var(--chip-bg); border-color: var(--gap); }
+.card-cov { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); } .card-cov.partial, .card-cov.blind { color: var(--ink); }
+.card-cov.partial { border-left: 3px solid var(--warn); padding-left: 9px; } .card-cov.blind { border-left: 3px solid var(--gap); padding-left: 9px; }
+.cov-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 6px; max-width: 900px; }
+.cov-tile { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; box-shadow: 0 1px 2px var(--lift); }
+.cov-tile b { display: block; font-size: 30px; font-weight: 600; line-height: 1.1; } .cov-tile span { display: block; font-weight: 600; margin-top: 2px; } .cov-tile small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.cov-tile.r { border-top: 3px solid var(--good); } .cov-tile.p { border-top: 3px solid var(--warn); } .cov-tile.b { border-top: 3px solid var(--gap); }
+.cov { width: 100%; border-collapse: collapse; background: var(--bg); border: 1px solid var(--line2); font-size: 13.5px; }
+.cov th, .cov td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line3); vertical-align: top; } .cov thead th { background: var(--soft); font-weight: 600; white-space: nowrap; }
+.cov tbody th { font-weight: 600; } .cov .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .cov tbody tr:last-child th, .cov tbody tr:last-child td { border-bottom: 0; }
+.cov .how { max-width: 460px; } .cov .meta { color: var(--muted); max-width: 260px; } .cov .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
+.cov .covq { margin: 8px 0 0; padding-left: 18px; font-weight: 400; } .cov .covq li { margin: 2px 0; }
+.cbar { display: block; width: 100%; min-width: 220px; height: 12px; margin-top: 3px; } .cbar .r { fill: var(--good); } .cbar .p { fill: var(--warn); } .cbar .b { fill: var(--gap); }
+#cov-gaps tbody th { min-width: 240px; } #cov-gaps .how { min-width: 240px; }
+h2.sec { margin-top: 30px; }
+@media (max-width: 700px) { .cov-tiles { grid-template-columns: 1fr; } .cbar { min-width: 120px; } }
+.h1row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .h1row .ck { font-size: 13px; color: var(--muted); margin: 0; }
+.cov .c { white-space: nowrap; } .cov .c.yes { color: var(--good); font-weight: 600; } .cov .c.no { color: var(--amber); background: var(--amber-bg); font-weight: 600; }
+.cov .hostnames { font-weight: 400; font-size: 12.5px; color: var(--muted); } .cov tr.less .hostnames { color: var(--ink); } .cov .late { color: var(--amber); font-weight: 600; }
+.cov.narrow { width: auto; min-width: 420px; } h3.sub { margin: 20px 0 8px; font-size: 14px; font-weight: 600; color: var(--ink); } #cov-hosts tbody th { min-width: 280px; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; } .about-actions .btn svg { margin-right: 7px; vertical-align: -3px; }
+.t.about th { width: 170px; white-space: nowrap; } .t.about { max-width: 900px; }
 </style>
 </head>
 <body>
@@ -294,7 +319,7 @@ h2.caps { color: var(--accent-ink); }
   'use strict';
   var PB = root.PB = root.PB || {};
   PB.APP_NAME = 'Pivotbook';
-  PB.VERSION = '0.8.0';
+  PB.VERSION = '0.10.2';
   PB.content = PB.content || {};
   // The theme a person picked is put on the page before anything is drawn. With none picked, the page follows the system.
   try {
@@ -1421,7 +1446,34 @@ PB.BUILD = 'offline';
     return out;
   }
 
-  PB.paste = { records: records, get: get, link: link, linkTime: linkTime, indexes: indexes, pattern: pattern, detect: detect, event: event };
+  /**
+   * span(text, keep, utcShown) -> { from, to, exact } in ms, or null: the earliest first_event and the latest last_event in the rows of setup check 1.
+   * keep(pattern) picks the indexes that count; with none kept, every row counts. A time copied as JSON is exact UTC.
+   * A time copied as text is what Kibana showed: UTC when utcShown, else this browser's time zone, which is Kibana's default.
+   */
+  function span(text, keep, utcShown) {
+    var r = records(text), from = 0, to = 0, exact = true, all = [], kept = [];
+    if (r.error || !r.recs) return null;
+    var at = function (v) {
+      if (v == null || v === '') return 0;
+      if (typeof v === 'number') return isFinite(v) && v > 0 ? v : 0;
+      var x = String(v).trim(), iso = /^\d{4}-\d{2}-\d{2}T[\d:.]+(Z|[+-]\d{2}:?\d{2})$/.test(x);
+      if (!iso) { exact = false; x = x.replace(' @ ', ' ') + (utcShown ? ' UTC' : ''); }
+      var t = Date.parse(x);
+      return isFinite(t) && t > 0 ? t : 0;
+    };
+    r.recs.forEach(function (rec) {
+      var one = { f: at(get(rec, 'first_event')), l: at(get(rec, 'last_event')) };
+      if (!one.f && !one.l) return;
+      all.push(one);
+      var name = get(rec, '_index') || get(rec, 'index');
+      if (keep && name && keep(pattern(String(name)) || String(name))) kept.push(one);
+    });
+    (kept.length ? kept : all).forEach(function (o) { if (o.f && (!from || o.f < from)) from = o.f; if (o.l > to) to = o.l; });
+    return from && to && to >= from ? { from: from, to: to, exact: exact } : null;
+  }
+
+  PB.paste = { records: records, get: get, link: link, linkTime: linkTime, indexes: indexes, pattern: pattern, detect: detect, event: event, span: span };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* timeline.js */
@@ -1756,7 +1808,7 @@ PB.BUILD = 'offline';
     return {
       values: values,
       time: { mode: 'window', from: '', to: '', center: '', mins: '15', days: '7', zone: 'utc' },
-      log: [], timeline: [], checks: {}
+      log: [], timeline: [], checks: {}, coverage: null, hostcov: null
     };
   }
   function emptyUi() {
@@ -1844,6 +1896,31 @@ PB.BUILD = 'offline';
     };
   }
 
+  /** What check 3 found: one row per index pattern and event type. Counts only, no event content. */
+  function sanitizeCoverage(input) {
+    var o = obj(input), rows = arr(o.rows).slice(0, 6000).map(function (r) {
+      var x = obj(r), idx = str(x.idx, 300);
+      if (!idx) return null;
+      var n = function (v) { var k = num(v); return k == null || k < 0 ? 0 : Math.floor(k); };
+      return { idx: idx, what: str(x.what, 200), events: n(x.events), hosts: n(x.hosts), cmd: n(x.cmd), parent: n(x.parent), hash: n(x.hash) };
+    }).filter(Boolean);
+    if (!rows.length) return null;
+    return { rows: rows, cols: o.cols === true, indexes: num(o.indexes) || 0, at: num(o.at) || 0, from: str(o.from, 60), to: str(o.to, 60) };
+  }
+
+  /** What check 2 found: one entry per host with its event count, first and last event, and which index patterns it sends to. */
+  function sanitizeHostcov(input) {
+    var o = obj(input), pats = arr(o.pats).slice(0, 500).map(function (x) { return str(x, 300); });
+    var n = function (v) { var k = num(v); return k == null || k < 0 ? 0 : Math.floor(k); };
+    var hosts = arr(o.hosts).slice(0, 10000).map(function (h) {
+      var x = obj(h), name = str(x.n, 200);
+      if (!name) return null;
+      return { n: name, e: n(x.e), f: n(x.f), l: n(x.l), s: arr(x.s).slice(0, 500).map(n).filter(function (i) { return i < pats.length; }) };
+    }).filter(Boolean);
+    if (!hosts.length) return null;
+    return { hosts: hosts, pats: pats, withSources: o.withSources === true, at: num(o.at) || 0 };
+  }
+
   function sanitizeCase(input) {
     var o = obj(input), out = emptyCase(), v = obj(o.values), t = obj(o.time);
     VALUE_KEYS.forEach(function (k) { out.values[k] = str(v[k], 2000); });
@@ -1855,6 +1932,8 @@ PB.BUILD = 'offline';
     out.timeline = arr(o.timeline).map(sanitizeEntry).filter(Boolean);
     var c = obj(o.checks);
     Object.keys(c).slice(0, 50).forEach(function (k) { out.checks[str(k, 60)] = str(c[k], 2000); });
+    out.coverage = sanitizeCoverage(o.coverage);
+    out.hostcov = sanitizeHostcov(o.hostcov);
     return out;
   }
 
@@ -3307,30 +3386,40 @@ PB.BUILD = 'offline';
       test: 'Run on two unlike setups: Elastic 9.1 with 42 data streams, and a newer Kibana with eight plain indices where the usual logs-* pattern matched nothing.'
     },
     {
-      id: 'hosts', n: 2, part: 'evidence', status: 'once',
+      id: 'hosts', n: 2, part: 'evidence', status: 'tested',
       title: 'Which hosts report, and from when to when?',
-      blurb: 'Finds hosts that start late, stop early or are missing. Expect names that are really containers or addresses.',
-      queries: [{ esql: R`FROM {{idx:all}}
+      blurb: 'One row per host: its events, first and last event, and the indexes it sends to. Finds hosts that start late, stop early or send less than the others.',
+      queries: [{ esql: R`FROM {{idx:all}} METADATA _index
+| WHERE {{time}}
+| STATS events = COUNT(*), first_event = MIN({{t}}), last_event = MAX({{t}}), sources = VALUES(_index) BY {{f:host}}
+| SORT first_event DESC
+| LIMIT 10000` }, { label: 'If Kibana rejects VALUES, use this shorter form', esql: R`FROM {{idx:all}}
 | WHERE {{time}}
 | STATS events = COUNT(*), first_event = MIN({{t}}), last_event = MAX({{t}}) BY {{f:host}}
 | SORT first_event DESC
-| LIMIT 1000` }],
-      look: 'Hosts that start late sort first. Compare the list with the machines in scope: a host that is not here cannot be cleared by any query. Write the late and missing ones down, they belong in the report.',
+| LIMIT 10000` }],
+      look: 'Hosts that start late sort first. A machine in scope that is not in the list cannot be cleared by any query.',
       sets: ['hostNotes'],
-      test: 'Counting events by host name was run on one dataset: 32 names, among them container names and address-style names. Two workstations started sending process events two hours after the others.'
+      test: 'Run on one dataset: 46 names for 15 machines. The rest were pod names, addresses and devices named in an EDR feed. Two workstations started 1 hour 49 minutes after the others.'
     },
     {
-      id: 'logged', n: 3, part: 'evidence', status: 'once',
+      id: 'logged', n: 3, part: 'evidence', status: 'tested',
       title: 'What is actually logged?',
-      blurb: 'Event types per provider, and on how many hosts. Shows whether command lines, share access or failed logons are recorded at all.',
-      queries: [{ esql: R`FROM {{idx:all}}
+      blurb: 'Every event type per index: how many events, on how many hosts, and how many carry a command line, a parent and a file hash.',
+      queries: [{ esql: R`FROM {{idx:all}} METADATA _index
 | WHERE {{time}}
-| STATS events = COUNT(*), hosts = COUNT_DISTINCT({{f:host}}) BY event.provider, event.code
+| EVAL what = COALESCE(event.code, event.action)
+| STATS events = COUNT(*), hosts = COUNT_DISTINCT({{f:host}}), with_command_line = COUNT({{f:cmd}}), with_parent = COUNT({{f:parent}}), with_hash = COUNT(process.hash.sha256) BY _index, what
 | SORT events DESC
-| LIMIT 500` }],
-      look: 'Look for what is missing or thin: Sysmon 1 or Security 4688 (process starts), 4624 and 4625 (logons), 4769 (service tickets, domain controllers only), 5140 and 5145 (share access), 7045 and 4698 (services and tasks), Sysmon 3, 11 and 22 (network, files, DNS). An event type on one host out of many is a blind spot on the rest.',
+| LIMIT 5000` }, { label: 'If Kibana says a column is unknown, use this shorter form', esql: R`FROM {{idx:all}} METADATA _index
+| WHERE {{time}}
+| EVAL what = COALESCE(event.code, event.action)
+| STATS events = COUNT(*), hosts = COUNT_DISTINCT({{f:host}}) BY _index, what
+| SORT events DESC
+| LIMIT 5000` }],
+      look: '',
       sets: [],
-      test: 'Run on one dataset, once per source and without the provider column: 23 Sysmon event types, and share access events on 4 of 11 hosts only.'
+      test: 'Run on one dataset of 11.45 million events: 788 rows across 41 indexes, in under 20 seconds.'
     },
     {
       id: 'time', n: 4, part: 'evidence', status: 'tested',
@@ -5628,7 +5717,7 @@ PB.BUILD = 'offline';
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* content/sources.js */
-/* What the Platforms and sources page says. Plain statements, kept true. */
+/* The platforms the About page names. */
 (function (root) {
   'use strict';
   var PB = root.PB;
@@ -5643,28 +5732,514 @@ PB.BUILD = 'offline';
     { name: 'Microsoft Sentinel and Defender', state: 'Later', text: 'KQL of the Azure kind, which is a different language from Kibana KQL.' }
   ];
 
-  PB.content.relies = [
-    { name: 'Elastic prebuilt detection rules and hunting queries', use: 'Field names, data stream names and investigation guides.' },
-    { name: 'Sigma', use: 'What each attacker technique looks like in Windows logs.' },
-    { name: 'Microsoft Sentinel exploration queries', use: 'The shape of a question: one entity in, related entities out, a window before and after.' },
-    { name: 'Splunk security content', use: 'The practice of keeping a test record beside every query.' },
-    { name: 'DFIQ', use: 'Writing investigations as questions.' },
-    { name: 'Public write-ups of CyberDefenders and XINTRA practice cases', use: 'Which questions an investigation asks. Read to find what was missing here. No answer and no text was taken from them.' },
-    { name: 'ARTEX Detection Report by dciftci, on the public dataset AIR-DS-2026-001', use: 'A full hybrid intrusion with the detection for each step. Read to find what was missing here. No query was copied.' },
-    { name: 'MITRE ATT&CK, version ' + ((PB.content.attack || {}).version || ''), use: 'Tactic and technique names and codes, read from MITRE\'s published data. A question names a technique only where its query looks for that technique. (c) The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.' }
-  ];
+})(typeof window !== 'undefined' ? window : globalThis);
 
-  PB.content.testData = [
-    { name: 'Mizan Chain intrusion dataset (AIR-DS-2026-001), by Renzon Cruz, CC BY-NC 4.0', state: 'Every tested question and check was run on it', text: 'Elastic 9.1. Sysmon and the Security log through Elastic Agent on 11 Windows hosts, plus Entra ID, Azure activity and Graph logs through the Azure integration.' },
-    { name: 'A commercial training lab case', state: 'Used for setup checks and one question', text: 'Windows Security log and cloud logs through a custom pipeline.' }
+/* content/telemetry.js */
+/* What writes each event the questions read, and how to turn it on. One entry can cover several event codes that one setting controls.
+     rare    true when a healthy host can go a day without writing it, so "not seen" may mean nothing happened
+     scope   where it is written: every host, domain controllers only, and so on
+     volume  low, medium or high, as a rough guide to what it adds to the index
+     make    the setting that makes Windows or the tool write it
+     ship    what has to be forwarded for it to reach the index
+     always  true when no setting is needed: if its channel arrives, an absent event means it did not happen
+     alt     another entry that records the same thing, so one of the two is enough
+   C.signal(family, code) always returns an entry: an unknown code gets a plain one marked known: false, and a test keeps that list empty. */
+(function (root) {
+  'use strict';
+  var PB = root.PB, C = PB.content;
+  var SEC = 'Forward the Security channel.', SYSMON = 'Forward the channel Microsoft-Windows-Sysmon/Operational.';
+  var ALL = 'Every Windows host', DC = 'Domain controllers', FS = 'File servers', AP = 'Advanced audit policy: ';
+  var LIST = [
+    { id: 'logon', fam: 'security', codes: ['4624', '4625', '4634', '4647', '4648'], label: 'Logons, failed logons and logons with typed credentials', rare: false, scope: ALL, volume: 'Medium',
+      make: AP + 'Logon/Logoff, Audit Logon, Success and Failure.', ship: SEC },
+    { id: 'proc4688', fam: 'security', codes: ['4688'], label: 'Process starts in the Security log', rare: false, scope: ALL, volume: 'Medium',
+      make: AP + 'Detailed Tracking, Audit Process Creation, Success. Sysmon event 1 records the same and adds a file hash.', ship: SEC },
+    { id: 'dsaccess', fam: 'security', codes: ['4662'], label: 'Directory object access, used to spot replication requests', rare: false, scope: DC, volume: 'High',
+      make: AP + 'DS Access, Audit Directory Service Access, plus an audit entry on the domain object.', ship: SEC },
+    { id: 'svc4697', alt: 'svc7045', fam: 'security', codes: ['4697'], label: 'Service installed, in the Security log', rare: true, scope: ALL, volume: 'Low',
+      make: AP + 'System, Audit Security System Extension. The System log writes 7045 for the same thing with no setting.', ship: SEC },
+    { id: 'tasks', fam: 'security', codes: ['4698', '4699', '4700', '4701', '4702'], label: 'Scheduled task created, changed or deleted', rare: true, scope: ALL, volume: 'Low',
+      make: AP + 'Object Access, Audit Other Object Access Events.', ship: SEC },
+    { id: 'policy', fam: 'security', codes: ['4719'], label: 'Audit policy changed', rare: true, scope: ALL, volume: 'Low',
+      make: AP + 'Policy Change, Audit Audit Policy Change.', ship: SEC },
+    { id: 'accounts', fam: 'security', codes: ['4720', '4722', '4723', '4724', '4725', '4726', '4738', '4740'], label: 'User accounts created, changed, reset or locked', rare: true, scope: DC + ', and any host for local accounts', volume: 'Low',
+      make: AP + 'Account Management, Audit User Account Management.', ship: SEC },
+    { id: 'groups', fam: 'security', codes: ['4727', '4728', '4731', '4732', '4755', '4756'], label: 'Members added to security groups', rare: true, scope: DC + ', and any host for local groups', volume: 'Low',
+      make: AP + 'Account Management, Audit Security Group Management.', ship: SEC },
+    { id: 'krbtgt', fam: 'security', codes: ['4768', '4771'], label: 'Kerberos sign-in tickets and pre-authentication failures', rare: false, scope: DC, volume: 'Medium',
+      make: AP + 'Account Logon, Audit Kerberos Authentication Service, Success and Failure.', ship: SEC },
+    { id: 'krbsvc', fam: 'security', codes: ['4769'], label: 'Kerberos service tickets', rare: false, scope: DC, volume: 'High',
+      make: AP + 'Account Logon, Audit Kerberos Service Ticket Operations, Success and Failure.', ship: SEC },
+    { id: 'ntlm', fam: 'security', codes: ['4776'], label: 'NTLM credential validation', rare: false, scope: DC, volume: 'Medium',
+      make: AP + 'Account Logon, Audit Credential Validation, Success and Failure.', ship: SEC },
+    { id: 'shares', fam: 'security', codes: ['5140', '5145'], label: 'File share access', rare: false, scope: FS, volume: 'High',
+      make: AP + 'Object Access, Audit File Share for 5140 and Audit Detailed File Share for 5145. Scope 5145 to file servers.', ship: SEC },
+    { id: 'logclear', always: true, fam: 'security', codes: ['1100', '1102'], label: 'Event log service stopped or Security log cleared', rare: true, scope: ALL, volume: 'Low',
+      make: 'Nothing to turn on: the Security log always writes these.', ship: SEC },
+    { id: 'syslogclear', always: true, fam: 'system', codes: ['104'], label: 'System or application log cleared', rare: true, scope: ALL, volume: 'Low',
+      make: 'Nothing to turn on: the System log always writes it.', ship: 'Forward the System channel.' },
+    { id: 'svc7045', always: true, fam: 'system', codes: ['7045', '7036', '7040'], label: 'Service installed or changed, in the System log', rare: true, scope: ALL, volume: 'Low',
+      make: 'Nothing to turn on: the Service Control Manager always writes them.', ship: 'Forward the System channel.' },
+    { id: 'sysmon1', fam: 'sysmon', codes: ['1'], label: 'Sysmon process starts, with hash and parent', rare: false, scope: ALL, volume: 'Medium',
+      make: 'Sysmon config: ProcessCreate rules.', ship: SYSMON },
+    { id: 'sysmon2', fam: 'sysmon', codes: ['2'], label: 'Sysmon file creation time changed', rare: true, scope: ALL, volume: 'Low',
+      make: 'Sysmon config: FileCreateTime rules.', ship: SYSMON },
+    { id: 'sysmon3', fam: 'sysmon', codes: ['3'], label: 'Sysmon network connections per process', rare: false, scope: ALL, volume: 'High',
+      make: 'Sysmon config: NetworkConnect rules. Many shared configs leave them out.', ship: SYSMON },
+    { id: 'sysmon7', fam: 'sysmon', codes: ['7'], label: 'Sysmon DLL loads', rare: false, scope: ALL, volume: 'High',
+      make: 'Sysmon config: ImageLoad rules. Off in most configs: include only the paths you hunt in.', ship: SYSMON },
+    { id: 'sysmon8', fam: 'sysmon', codes: ['8'], label: 'Sysmon thread created in another process', rare: true, scope: ALL, volume: 'Low',
+      make: 'Sysmon config: CreateRemoteThread rules.', ship: SYSMON },
+    { id: 'sysmon10', fam: 'sysmon', codes: ['10'], label: 'Sysmon process access, such as reads of LSASS', rare: false, scope: ALL, volume: 'High',
+      make: 'Sysmon config: ProcessAccess rules, usually limited to lsass.exe as the target.', ship: SYSMON },
+    { id: 'sysmon11', fam: 'sysmon', codes: ['11'], label: 'Sysmon file creation', rare: false, scope: ALL, volume: 'High',
+      make: 'Sysmon config: FileCreate rules.', ship: SYSMON },
+    { id: 'sysmonreg', fam: 'sysmon', codes: ['12', '13', '14'], label: 'Sysmon registry changes', rare: false, scope: ALL, volume: 'High',
+      make: 'Sysmon config: RegistryEvent rules.', ship: SYSMON },
+    { id: 'sysmon15', fam: 'sysmon', codes: ['15'], label: 'Sysmon downloaded file marks', rare: true, scope: ALL, volume: 'Low',
+      make: 'Sysmon config: FileCreateStreamHash rules.', ship: SYSMON },
+    { id: 'sysmonwmi', alt: 'wmi5861', fam: 'sysmon', codes: ['19', '20', '21'], label: 'Sysmon WMI subscriptions', rare: true, scope: ALL, volume: 'Low',
+      make: 'Sysmon config: WmiEvent rules. Event 5861 of the WMI-Activity channel records the same without Sysmon.', ship: SYSMON },
+    { id: 'sysmon22', fam: 'sysmon', codes: ['22'], label: 'Sysmon DNS lookups per process', rare: false, scope: ALL, volume: 'High',
+      make: 'Sysmon config: DnsQuery rules, Sysmon 10 or later.', ship: SYSMON },
+    { id: 'psblock', fam: 'powershell', codes: ['4103', '4104'], label: 'PowerShell script blocks', rare: false, scope: 'Every Windows host where PowerShell runs', volume: 'Medium',
+      make: 'Group Policy: Administrative Templates, Windows Components, Windows PowerShell, Turn on PowerShell Script Block Logging.', ship: 'Forward the channel Microsoft-Windows-PowerShell/Operational.' },
+    { id: 'defdetect', always: true, fam: 'defender', codes: ['1006', '1007', '1008', '1015', '1116', '1117', '1118', '1119'], label: 'Microsoft Defender detections and actions', rare: true, scope: ALL, volume: 'Low',
+      make: 'Nothing to turn on: Defender writes them when it finds something.', ship: 'Forward the channel Microsoft-Windows-Windows Defender/Operational.' },
+    { id: 'defoff', always: true, fam: 'defender', codes: ['5001', '5007', '5010', '5012', '5013'], label: 'Microsoft Defender protection turned off or changed', rare: true, scope: ALL, volume: 'Low',
+      make: 'Nothing to turn on: Defender writes them when a protection changes.', ship: 'Forward the channel Microsoft-Windows-Windows Defender/Operational.' },
+    { id: 'wmi5861', always: true, fam: 'wmi', codes: ['5857', '5858', '5859', '5860', '5861'], label: 'WMI activity and permanent subscriptions', rare: true, scope: ALL, volume: 'Low',
+      make: 'Nothing to turn on: the WMI-Activity channel is on by default.', ship: 'Forward the channel Microsoft-Windows-WMI-Activity/Operational.' },
+    { id: 'ldap1644', fam: 'dirsvc', codes: ['1644'], label: 'LDAP searches received by a domain controller', rare: false, scope: DC, volume: 'High',
+      make: 'Registry on each domain controller: NTDS\\Diagnostics, 15 Field Engineering = 5. Lower the search thresholds under NTDS\\Parameters to log more than the expensive searches.', ship: 'Forward the Directory Service channel.' }
   ];
+  var COLUMNS = {
+    'the command line': { label: 'Command line on process starts', rare: false, scope: ALL, volume: 'Low',
+      make: 'Group Policy: Computer Configuration, Administrative Templates, System, Audit Process Creation, Include command line in process creation events. Sysmon 1 always carries it.', ship: 'No extra channel: it is a field of the process start event.' },
+    'the parent process': { label: 'Parent process on process starts', rare: false, scope: ALL, volume: 'Low',
+      make: 'Event 4688 names the parent from Windows 10 and Server 2016 on. Older systems need Sysmon 1.', ship: 'No extra channel: it is a field of the process start event.' },
+    'the file hash': { label: 'File hash on process starts', rare: false, scope: ALL, volume: 'Low',
+      make: 'Event 4688 has no hash. Use Sysmon 1 with HashAlgorithms set, or an EDR process feed.', ship: 'No extra channel: it is a field of the process start event.' }
+  };
+  /* A source the profile has no index for, by the name the question card shows. */
+  var EDR = ' An EDR process, file and network feed covers the same ground.';
+  var SOURCES = {
+    'process start events': { label: 'Process starts', scope: ALL, volume: 'Medium', make: 'Sysmon event 1, or Security event 4688 through ' + AP + 'Detailed Tracking, Audit Process Creation.' + EDR, ship: 'Forward the Sysmon or the Security channel.' },
+    'logon events': { label: 'Logons', scope: ALL, volume: 'Medium', make: AP + 'Logon/Logoff, Audit Logon, Success and Failure.', ship: SEC },
+    'the Windows Security log': { label: 'Windows Security log', scope: ALL, volume: 'Medium', make: 'Written by default. What it holds follows the audit policy.', ship: SEC },
+    'the Windows System log': { label: 'Windows System log', scope: ALL, volume: 'Low', make: 'Written by default, no setting needed.', ship: 'Forward the System channel.' },
+    'network connection events': { label: 'Network connections per process', scope: ALL, volume: 'High', make: 'Sysmon event 3, with a NetworkConnect rule in its configuration.' + EDR, ship: SYSMON },
+    'DNS lookup events': { label: 'DNS lookups per process', scope: ALL, volume: 'High', make: 'Sysmon event 22, with a DnsQuery rule in its configuration. DNS server or resolver logs show the lookup without the process.', ship: SYSMON },
+    'file creation events': { label: 'Files created', scope: ALL, volume: 'High', make: 'Sysmon event 11, with a FileCreate rule in its configuration.' + EDR, ship: SYSMON },
+    'registry events': { label: 'Registry changes', scope: ALL, volume: 'High', make: 'Sysmon events 12 to 14, with a RegistryEvent rule in its configuration.', ship: SYSMON },
+    'process access events': { label: 'One process opening another', scope: ALL, volume: 'High', make: 'Sysmon event 10, with a ProcessAccess rule in its configuration. Filter it to lsass.exe as the target to keep it small.', ship: SYSMON },
+    'PowerShell script block events': { label: 'PowerShell script blocks', scope: ALL, volume: 'Medium', make: 'Group Policy: Windows PowerShell, Turn on PowerShell Script Block Logging.', ship: 'Forward the channel Microsoft-Windows-PowerShell/Operational.' },
+    'the Microsoft Defender log': { label: 'Microsoft Defender log', scope: ALL, volume: 'Low', make: 'Written by default where Defender runs.', ship: 'Forward the channel Microsoft-Windows-Windows Defender/Operational.' },
+    'file hashes on process starts': { label: 'File hash on process starts', scope: ALL, volume: 'Low', make: 'Event 4688 has no hash. Use Sysmon 1 with HashAlgorithms set, or an EDR process feed.', ship: SYSMON },
+    'the original file name of a program': { label: 'Original file name on process starts', scope: ALL, volume: 'Low', make: 'Event 4688 does not carry it. Sysmon 1 does.', ship: SYSMON },
+    'Sysmon events': { label: 'Sysmon', scope: ALL, volume: 'High', make: 'Install Sysmon with a configuration that names the event types you need.', ship: SYSMON },
+    'alerts': { label: 'Alerts', scope: '', volume: 'Low', make: 'An alert index from the SIEM detection engine, an EDR or an antivirus.', ship: '' },
+    'web server or gateway logs': { label: 'Web server or gateway logs', scope: 'Web servers and gateways', volume: 'High', make: 'IIS, Apache, Nginx or gateway access logs.', ship: 'Ship the access log files.' },
+    'Linux auth logs': { label: 'Linux logins', scope: 'Every Linux host', volume: 'Low', make: 'Written by default to auth.log or secure.', ship: 'Ship the auth log.' },
+    'Linux process start events': { label: 'Linux process starts', scope: 'Every Linux host', volume: 'High', make: 'auditd with an execve rule, or an EDR or eBPF process feed.', ship: 'Ship the audit log.' },
+    'cloud sign-in logs': { label: 'Cloud sign-in logs', scope: 'The tenant', volume: 'Medium', make: 'Entra ID diagnostic settings: SignInLogs, plus the non-interactive and service principal sign-in logs.', ship: 'Send them to the SIEM through an event hub or the integration.' },
+    'cloud directory audit logs': { label: 'Cloud directory audit logs', scope: 'The tenant', volume: 'Low', make: 'Entra ID diagnostic settings: AuditLogs.', ship: 'Send them to the SIEM through an event hub or the integration.' },
+    'cloud resource activity logs': { label: 'Cloud resource activity logs', scope: 'Every subscription', volume: 'Low', make: 'Azure Activity log export, per subscription.', ship: 'Send them to the SIEM through an event hub or the integration.' },
+    'cloud resource logs': { label: 'Cloud resource logs (Key Vault, storage)', scope: 'Each vault and storage account', volume: 'Medium', make: 'Diagnostic settings on the resource: AuditEvent for Key Vault, StorageRead, StorageWrite and StorageDelete for blobs.', ship: 'Send them to the SIEM through an event hub or the integration.' },
+    'the Kubernetes audit log': { label: 'Kubernetes audit log', scope: 'Each cluster', volume: 'High', make: 'An audit policy on the API server, or the control plane audit log of the managed service.', ship: 'Ship the audit log, or the diagnostic category kube-audit.' },
+    'Graph API activity logs': { label: 'Graph API activity logs', scope: 'The tenant', volume: 'High', make: 'Entra ID diagnostic settings: MicrosoftGraphActivityLogs.', ship: 'Send them to the SIEM through an event hub or the integration.' }
+  };
+  var byKey = {};
+  LIST.forEach(function (s) { s.known = true; s.everyHost = s.scope === ALL; s.codes.forEach(function (c) { byKey[s.fam + ':' + c] = s; }); });
 
-  PB.content.rules = [
-    'Nothing you type leaves your browser. The site makes no network requests after it has loaded, and it has no analytics.',
-    'Every question says whether it was run on real data, where, and what came back. One that was not run with a setup like yours carries a tag.',
-    'A question that needs a source your profile lacks is shown as blocked, with the reason. It never hands you a query that silently matches nothing.',
-    'Case values, the log and the timeline stay in this browser tab until you save a case file to your own disk.'
-  ];
+  C.SIGNALS = LIST; C.SIGNAL_SOURCES = SOURCES;
+  /* An index the profile names but that sent nothing: which source it is, by the dataset in its name. */
+  var BY_INDEX = [[/signinlogs/, 'cloud sign-in logs'], [/graphactivity/, 'Graph API activity logs'], [/auditlogs/, 'cloud directory audit logs'], [/activitylogs/, 'cloud resource activity logs'],
+    [/platformlogs/, 'cloud resource logs'], [/k8s|kubernetes/, 'the Kubernetes audit log'], [/sysmon/, 'Sysmon events'], [/powershell/, 'PowerShell script block events'], [/defender/, 'the Microsoft Defender log'],
+    [/auditd/, 'Linux process start events'], [/system\.auth|\bauth\b|secure/, 'Linux auth logs'], [/system\.security|winlogbeat|security/, 'the Windows Security log'], [/system\.system/, 'the Windows System log'],
+    [/iis|apache|nginx|gateway|proxy|waf/, 'web server or gateway logs'], [/alert/, 'alerts']];
+  C.sourceOfIndex = function (list) {
+    var t = (list || []).join(' ').toLowerCase();
+    for (var i = 0; i < BY_INDEX.length; i++) if (BY_INDEX[i][0].test(t)) return BY_INDEX[i][1];
+    return '';
+  };
+  C.signal = function (fam, code) {
+    var c = String(code == null ? '' : code);
+    if (fam === 'column') {
+      var col = COLUMNS[c];
+      return col ? { id: 'column:' + c, known: true, codes: [], label: col.label, rare: col.rare, scope: col.scope, volume: col.volume, make: col.make, ship: col.ship } :
+        { id: 'column:' + c, known: false, codes: [], label: c, rare: false, scope: '', volume: '', make: '', ship: '' };
+    }
+    if (fam === 'source') {
+      var so = SOURCES[c];
+      return so ? { id: 'source:' + c, known: true, codes: [], source: true, label: so.label, rare: false, scope: so.scope, volume: so.volume, make: so.make, ship: so.ship } :
+        { id: 'source:' + c, known: true, codes: [], source: true, label: 'Events in ' + (c || 'this source'), rare: false, scope: '', volume: '', make: 'Collect this source, or name the index that holds it under Sources in Case setup.', ship: '' };
+    }
+    var s = byKey[fam + ':' + c];
+    if (s) return s;
+    if (!/^\d+$/.test(c)) return { id: 'action:' + c, known: true, codes: [c], label: 'Events with the action ' + c, rare: false, scope: '', volume: '',
+      make: 'Written by the agent that fills this index. Turn on that event type in its policy.', ship: '' };
+    return { id: fam + ':' + c, known: false, codes: [c], label: 'Event ' + c, rare: true, scope: '', volume: '', make: 'Not in the list of known events. Check the audit policy or the provider that writes it.', ship: '' };
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* coverage.js */
+/* Coverage: what the telemetry of this case can answer.
+     read(text)              the pasted rows of setup check 3: every event type per index, with host counts
+     needs(q, profile)       what one question reads: index patterns, event codes, and the columns it leans on
+     judge(needs, cov)       ready, partial or blind, with one line that says why
+     summary(profile, cov, evidence)   every question judged, counts per tactic, what to turn on
+   A question is judged by its own query, so a profile that reads process starts from Sysmon is judged on Sysmon 1 and one that
+   reads the Security log is judged on 4688. Nothing is fetched. Every function returns a result for any input and never throws. */
+(function (root) {
+  'use strict';
+  var PB = root.PB, P = PB.paste;
+  var WINDOW = { mode: 'window', from: '2026-01-01 00:00:00', to: '2026-01-02 00:00:00', zone: 'utc' };
+  var THIN = 0.05; // a column filled on fewer than 5 in 100 events is treated as empty
+
+  function num(v) { var n = Number(String(v == null ? '' : v).replace(/[,\s]/g, '')); return isFinite(n) && n > 0 ? Math.floor(n) : 0; }
+  function text(v) { return v == null ? '' : String(Array.isArray(v) ? v[0] : v).trim(); }
+  function pick(rec, names) {
+    for (var i = 0; i < names.length; i++) { var v = P.get(rec, names[i]); if (v != null && text(v) !== '') return v; }
+    return null;
+  }
+
+  /**
+   * read(text) -> { rows: [{ idx, what, events, hosts, cmd, parent, hash }], cols: bool, indexes: n, error }
+   * idx is an index pattern, the same form the profile's sources use. Rows of one index and one event type are added up,
+   * so a data stream that rolled over inside the window counts once.
+   */
+  function read(input) {
+    var r = P.records(input), out = { rows: [], cols: false, indexes: 0, error: r.error || '' };
+    var by = {}, seen = {};
+    (r.recs || []).forEach(function (rec) {
+      var where = text(pick(rec, ['_index', 'index']));
+      var ds = where ? '' : text(pick(rec, ['data_stream.dataset', 'dataset', 'winlog.channel', 'event.provider']));
+      var idx = where ? P.pattern(where) : (ds ? (/^[a-z0-9_.]+\.[a-z0-9_.]+$/.test(ds) ? 'logs-' + ds.toLowerCase() + '-*' : ds.toLowerCase()) : '');
+      var events = num(pick(rec, ['events', 'count', 'COUNT(*)']));
+      if (!idx || !events) return;
+      var what = text(pick(rec, ['what', 'event.code', 'event.action'])).slice(0, 80);
+      if (/^(-|\(null\)|null|\(blank\)|\(empty\)|undefined)$/i.test(what)) what = ''; // how Discover writes an empty cell
+      var k = idx + '\n' + what, row = by[k];
+      if (!row) { row = by[k] = { idx: idx, what: what, events: 0, hosts: 0, cmd: 0, parent: 0, hash: 0 }; out.rows.push(row); }
+      row.events += events; row.hosts = Math.max(row.hosts, num(pick(rec, ['hosts'])));
+      ['with_command_line', 'with_parent', 'with_hash'].forEach(function (c, i) {
+        var v = P.get(rec, c); if (v == null) return;
+        out.cols = true; row[['cmd', 'parent', 'hash'][i]] += num(v);
+      });
+      seen[idx] = 1;
+    });
+    out.rows = out.rows.slice(0, 6000); out.indexes = Object.keys(seen).length;
+    if (!out.rows.length && !out.error) out.error = 'No rows with an index and an event count in that. Copy the result of this check again.';
+    return out;
+  }
+
+  /** Does a source's index setting, with its wildcards and commas, cover this index pattern? */
+  function covers(setting, idx) {
+    return String(setting || '').split(',').some(function (p) {
+      p = p.trim().toLowerCase(); if (!p) return false;
+      if (p === idx) return true;
+      var re = new RegExp('^' + p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$');
+      return re.test(idx) || re.test(idx.replace(/-\*$/, '-x'));
+    });
+  }
+
+  /** The event codes a query compares event.code with. Codes behind NOT are what it leaves out, so they are not needs. */
+  function codesIn(q) {
+    var out = [];
+    String(q).replace(/(NOT\s+)?(?:TO_STRING\()?event\.code\)?\s*(NOT\s+IN|IN|==|!=)\s*(\([^)]*\)|"[^"]*")/g, function (m, not, op, list) {
+      if (not || op === '!=' || /NOT/.test(op)) return m;
+      list.replace(/"([^"]+)"/g, function (m2, c) { if (out.indexOf(c) < 0) out.push(c); return m2; });
+      return m;
+    });
+    return out;
+  }
+  function actionsIn(q) {
+    var out = [];
+    String(q).replace(/(NOT\s+)?event\.action\s*(NOT\s+IN|IN|==|!=)\s*(\([^)]*\)|"[^"]*")/g, function (m, not, op, list) {
+      if (not || op === '!=' || /NOT/.test(op)) return m;
+      list.replace(/"([^"]+)"/g, function (m2, c) { if (out.indexOf(c) < 0) out.push(c); return m2; });
+      return m;
+    });
+    return out;
+  }
+
+  /** needs(q, profile) -> { idx: [index settings], codes: [], actions: [], cmd, parent, hash, blocked: reason|'' } */
+  function needs(q, profile) {
+    var b;
+    try { b = PB.parts.build(q, { profile: profile, values: {}, time: WINDOW, opts: {}, lang: 'esql' }); } catch (err) { b = null; }
+    if (!b) return { idx: [], codes: [], actions: [], cmd: false, parent: false, hash: false, blocked: 'a query' };
+    var t = b.text || '', f = (profile && profile.fields) || {};
+    var has = function (name) { return !!name && String(name).split(',').some(function (x) { x = x.trim(); return x && t.indexOf(x) >= 0; }); };
+    return {
+      idx: (b.indices || []).slice(), codes: codesIn(t), actions: actionsIn(t),
+      cmd: has(f.cmd), parent: has(f.parent) || has(f.parentcmd), hash: /process\.hash|\bHashes\b/.test(t) || has(f.hash),
+      blocked: b.blocked || ''
+    };
+  }
+
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  /** What "not seen" means: a steady event that is missing is not collected, a rare one may simply not have happened. */
+  function tail(sigs) {
+    var steady = sigs.some(function (g) { return !g.rare; });
+    return steady ? (sigs.length === 1 ? 'A steady event' : 'Steady events') + ', so not collected here. An empty result proves nothing.' : (sigs.length === 1 ? 'A rare event' : 'Rare events') + ': either nothing happened or it is not recorded.';
+  }
+  function plural(n, one, many) { return String(n).replace(/\B(?=(\d{3})+$)/g, ',') + ' ' + (n === 1 ? one : many); }
+  function listOf(a) { return a.length <= 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+  /** Which indexes can hold a family of events. Used when a question reads a wide pattern, so Sysmon 21 is not taken for another log's 21. */
+  var HOME = { sysmon: /sysmon/, security: /security/, system: /system\.system|\.system-|system-\*/, powershell: /powershell/, defender: /defender/ };
+
+  /**
+   * judge(needs, cov) -> { state: 'ready'|'partial'|'blind', why, gaps: [signals not seen], thin: [columns], idx: [index patterns looked at], hosts, events }
+   * Codes are judged by the setting that controls them: when one event of a setting was seen, its rarer siblings are recorded too.
+   * blind: nothing the question reads was seen, so an empty result proves nothing.
+   * partial: it runs, but something it reads was not seen or a column it leans on is empty.
+   */
+  function judge(n, cov) {
+    var C = PB.content, rows = (cov && cov.rows) || [];
+    var mine = rows.filter(function (r) { return n.idx.some(function (s) { return covers(s, r.idx); }); });
+    var out = { state: 'ready', why: '', gaps: [], thin: [], narrow: [], idx: [], hosts: 0, of: 0, events: 0 };
+    mine.forEach(function (r) { if (out.idx.indexOf(r.idx) < 0) out.idx.push(r.idx); });
+    if (n.blocked || !mine.length) {
+      out.state = 'blind';
+      out.gaps = [C.signal('source', n.blocked || C.sourceOfIndex(n.idx) || n.idx.join(', '))];
+      out.why = n.blocked ? 'No index holds ' + n.blocked + ' in this profile. An empty result proves nothing.' : 'No events from ' + (n.idx.join(', ') || 'its source') + '. An empty result proves nothing.';
+      return out;
+    }
+    var keys = n.codes.length ? n.codes : n.actions, used = mine;
+    if (keys.length) {
+      var homeOf = function (fam) {
+        var re = HOME[fam]; if (!re) return mine;
+        var at = mine.filter(function (r) { return re.test(r.idx); });
+        return at.length || rows.some(function (r) { return re.test(r.idx); }) ? at : mine;
+      };
+      var rowsFor = function (sig, fam) {
+        var home = homeOf(fam);
+        if (sig.always) return home;
+        return home.filter(function (r) { return sig.codes.indexOf(r.what) >= 0; });
+      };
+      var sigs = [], seenSigs = 0; used = [];
+      keys.forEach(function (k) {
+        var fam = family(n.idx[0], k), sig = C.signal(fam, k);
+        if (sigs.some(function (x) { return x.sig.id === sig.id; })) return;
+        var got = rowsFor(sig, fam);
+        if (!got.length && sig.alt) { var alt = C.SIGNALS.filter(function (x) { return x.id === sig.alt; })[0]; if (alt) got = rowsFor(alt, alt.fam); }
+        sigs.push({ sig: sig, rows: got });
+      });
+      sigs.forEach(function (x) {
+        if (!x.rows.length) { out.gaps.push(x.sig); return; }
+        seenSigs++;
+        // written on few of the hosts that send this log: the rest are blind for it
+        var sh = 0, of = 0;
+        x.rows.forEach(function (r) { if (x.sig.codes.indexOf(r.what) >= 0) sh = Math.max(sh, r.hosts); });
+        rows.forEach(function (r) { if (x.rows.some(function (y) { return y.idx === r.idx; })) of = Math.max(of, r.hosts); });
+        if (!x.sig.rare && !x.sig.always && x.sig.everyHost && sh && of >= 4 && sh * 2 < of) out.narrow.push({ sig: x.sig, hosts: sh, of: of });
+        var exact = x.rows.filter(function (r) { return keys.indexOf(r.what) >= 0; });
+        (exact.length ? exact : []).forEach(function (r) { if (used.indexOf(r) < 0) used.push(r); });
+      });
+      if (!seenSigs) {
+        out.state = 'blind';
+        out.why = 'Not seen: ' + names(out.gaps) + '. ' + tail(out.gaps);
+        return out;
+      }
+    }
+    used.forEach(function (r) { out.events += r.events; out.hosts = Math.max(out.hosts, r.hosts); });
+    rows.forEach(function (r) { if (used.some(function (y) { return y.idx === r.idx; })) out.of = Math.max(out.of, r.hosts); });
+    if (cov.cols && out.events) {
+      [['cmd', 'the command line'], ['parent', 'the parent process'], ['hash', 'the file hash']].forEach(function (c) {
+        if (!n[c[0]]) return;
+        var filled = 0; used.forEach(function (r) { filled += r[c[0]]; });
+        if (filled / out.events < THIN) out.thin.push(c[1]);
+      });
+    }
+    if (out.gaps.length || out.thin.length || out.narrow.length) {
+      out.state = 'partial';
+      var parts = [];
+      if (out.gaps.length) parts.push('Not seen: ' + names(out.gaps) + '. ' + tail(out.gaps).replace('An empty result', 'An empty result for that part'));
+      out.narrow.forEach(function (x) { parts.push(cap(names([x.sig])) + ': on ' + x.hosts + ' of the ' + x.of + ' hosts that send this log. The others are blind for it.'); });
+      if (out.thin.length) parts.push(cap(listOf(out.thin)) + (out.thin.length === 1 ? ' is' : ' are') + ' empty on the events it reads, so that part of the result will be blank.');
+      out.why = parts.join(' ');
+      return out;
+    }
+    out.why = out.events ? 'Seen: ' + plural(out.events, 'event', 'events') + (out.hosts ? ' on ' + (out.of > out.hosts ? out.hosts + ' of the ' + out.of + ' hosts that send this log' : plural(out.hosts, 'host', 'hosts')) : '') + '.' : 'Its source was seen. The events it reads are rare and none was written in the window that was checked.';
+    return out;
+  }
+  function names(sigs) {
+    return sigs.map(function (g) {
+      var l = g.label, lower = /^[A-Z][a-z]/.test(l) && !/^(Sysmon|Microsoft|Windows|Kerberos|PowerShell|Linux)\b/.test(l) ? l.charAt(0).toLowerCase() + l.slice(1) : l;
+      return lower + (g.codes && g.codes.length && /^\d/.test(g.codes[0]) ? ' (' + g.codes.join(', ') + ')' : '');
+    }).join('; ');
+  }
+
+  /** Which family of events a code belongs to. The number decides where it is unmistakable; the index decides the rest. */
+  function family(idx, code) {
+    var c = String(code == null ? '' : code);
+    if (!/^\d+$/.test(c)) return 'action';
+    var n = Number(c);
+    if (n === 104 || n === 7045 || n === 7036 || n === 7040) return 'system';
+    if (n === 4103 || n === 4104) return 'powershell';
+    if (n >= 5857 && n <= 5861) return 'wmi';
+    if (n === 1644) return 'dirsvc';
+    if ((n >= 1006 && n <= 1015) || (n >= 1116 && n <= 1119) || n === 5001 || n === 5007 || n === 5010 || n === 5012 || n === 5013) return 'defender';
+    if (n === 1100 || n === 1102 || (n >= 4608 && n <= 6500)) return 'security';
+    if (n <= 255) return 'sysmon';
+    return /sysmon/.test(String(idx || '')) ? 'sysmon' : 'security';
+  }
+
+  /**
+   * summary(profile, cov, evidence) -> { list: [{ q, needs, j }], total: { ready, partial, blind }, tactics: [{ id, label, ready, partial, blind }],
+   *   gaps: [{ sig, label, now, make, ship, volume, scope, rare, blind: n, partial: n, ids: [question ids] }] }
+   */
+  function summary(profile, cov, evidence) {
+    var C = PB.content, out = { list: [], total: { ready: 0, partial: 0, blind: 0 }, tactics: [], gaps: [] };
+    var ev = evidence || {};
+    C.questions.forEach(function (q) {
+      var kind = q.ev || 'windows';
+      if (kind !== 'any' && ev[kind] === false) return;
+      var n = needs(q, profile), j = judge(n, cov);
+      out.list.push({ q: q, needs: n, j: j }); out.total[j.state]++;
+    });
+    (C.groupsOf ? C.groupsOf('tactic') : []).forEach(function (g) {
+      var t = { id: g.id, label: g.label, ready: 0, partial: 0, blind: 0 };
+      out.list.forEach(function (x) { if ((x.q.groups || []).indexOf(g.id) >= 0) t[x.j.state]++; });
+      if (t.ready + t.partial + t.blind) out.tactics.push(t);
+    });
+    var by = {};
+    function gap(sig, x) {
+      var g = by[sig.id];
+      if (!g) { g = by[sig.id] = { sig: sig, blind: 0, partial: 0, ids: [] }; out.gaps.push(g); }
+      if (g.ids.indexOf(x.q.id) >= 0) return;
+      g.ids.push(x.q.id); g[x.j.state]++;
+    }
+    out.list.forEach(function (x) {
+      if (x.j.state === 'ready') return;
+      x.j.gaps.forEach(function (sig) { gap(sig, x); });
+      x.j.narrow.forEach(function (w) { gap(w.sig, x); by[w.sig.id].narrow = { hosts: w.hosts, of: w.of }; });
+      x.j.thin.forEach(function (t) { gap(C.signal('column', t), x); });
+    });
+    out.gaps.sort(function (a, b) { return (b.blind + b.partial) - (a.blind + a.partial) || (a.sig.label < b.sig.label ? -1 : 1); });
+    return out;
+  }
+
+  /* ---------- per host: what check 2 found ---------- */
+
+  /** The name a host is known by: lower case, and without its domain. An address stays whole. */
+  function shortHost(n) {
+    var x = String(n == null ? '' : n).trim().toLowerCase();
+    if (!x || /^[0-9.]+$/.test(x) || x.indexOf(':') >= 0) return x;
+    var d = x.indexOf('.');
+    return d > 0 ? x.slice(0, d) : x;
+  }
+  function when(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var t = Date.parse(String(v == null ? '' : v).replace(' @ ', ' '));
+    return isFinite(t) ? t : 0;
+  }
+  /**
+   * readHosts(text) -> { hosts: [{ n, e, f, l, s: [index into pats] }], pats: [index patterns], withSources, error }
+   * One host per name: the short and the full name of one machine are one host.
+   */
+  function readHosts(input) {
+    var out = { hosts: [], pats: [], withSources: false, error: '' }, by = {}, patAt = {};
+    var r = P.records(input);
+    if (r.error || !r.recs || !r.recs.length) { out.error = r.error || 'No rows found in what was pasted.'; return out; }
+    var cols = false;
+    r.recs.forEach(function (rec) {
+      var name = text(pick(rec, ['host.name', 'host.hostname', 'agent.hostname', 'agent.name', 'host']));
+      var ev = pick(rec, ['events']);
+      if (ev != null || pick(rec, ['first_event']) != null) cols = true;
+      if (!name || /^(-|\(null\)|null|\(blank\)|\(empty\))$/i.test(name) || out.hosts.length >= 10000) return;
+      var key = shortHost(name), h = by[key];
+      if (!h) { h = by[key] = { n: key === name.toLowerCase() ? name : name.slice(0, key.length), e: 0, f: 0, l: 0, s: [] }; out.hosts.push(h); }
+      h.e += num(ev);
+      var f = when(pick(rec, ['first_event'])), l = when(pick(rec, ['last_event']));
+      if (f && (!h.f || f < h.f)) h.f = f;
+      if (l > h.l) h.l = l;
+      var src = rec && Array.isArray(rec.sources) ? rec.sources : pick(rec, ['sources', '_index', 'data_stream.dataset']); // a cell with several values comes as a list in JSON
+      (Array.isArray(src) ? src : String(src == null ? '' : src).split(/[\s,[\]"']+/)).forEach(function (x) {
+        x = String(x || '').trim(); if (!x) return;
+        var pat = P.pattern(x) || x;
+        out.withSources = true;
+        if (patAt[pat] == null) { patAt[pat] = out.pats.length; out.pats.push(pat); }
+        if (h.s.indexOf(patAt[pat]) < 0) h.s.push(patAt[pat]);
+      });
+    });
+    if (!cols || !out.hosts.length) { out.hosts = []; out.error = 'These are not the rows of check 2: no host name with an events column was found.'; }
+    return out;
+  }
+
+  var HOSTLOG = ['security', 'system', 'sysmon', 'process', 'logon', 'network', 'dns', 'file', 'registry', 'access', 'script', 'defender', 'lxauth', 'lxproc'];
+  /**
+   * hostView(profile, hc) -> { cols: [{ label, idx }], groups: [{ hosts: [names], has: [bool], missing: [labels], full }], late: [...], early: [...], other: [names], n, from, to }
+   * Hosts are grouped by which host logs they send. A group that sends less than a larger group is an outlier, and says what it lacks.
+   */
+  function hostView(profile, hc) {
+    var out = { cols: [], groups: [], late: [], early: [], other: [], n: 0, from: 0, to: 0 };
+    if (!hc || !hc.hosts || !hc.hosts.length) return out;
+    var src = (profile && profile.sources) || {}, seen = {};
+    HOSTLOG.forEach(function (k) {
+      String((src[k] || {}).index || '').split(',').forEach(function (one) {
+        one = one.trim().toLowerCase();
+        if (!one || one === '*' || seen[one]) return;
+        var pats = []; (hc.pats || []).forEach(function (pt, i) { if (covers(one, pt)) pats.push(i); });
+        if (!pats.length) return;
+        if (pats.length === (hc.pats || []).length && hc.pats.length > 1) return; // a pattern as wide as everything tells nothing per host
+        seen[one] = 1; out.cols.push({ idx: one, label: one.replace(/^logs-/, '').replace(/-?\*$/, ''), pats: pats });
+      });
+    });
+    var by = {}, real = [];
+    hc.hosts.forEach(function (h) {
+      var has = out.cols.map(function (c) { return c.pats.some(function (i) { return h.s.indexOf(i) >= 0; }); });
+      if (out.cols.length && !has.some(Boolean)) { out.other.push(h.n); return; }
+      real.push(h);
+      var key = has.map(function (b) { return b ? '1' : '0'; }).join('');
+      (by[key] = by[key] || { has: has, hosts: [], size: has.filter(Boolean).length }).hosts.push(h.n);
+    });
+    out.n = real.length;
+    var groups = Object.keys(by).map(function (k) { return by[k]; });
+    groups.forEach(function (g) {
+      var above = groups.filter(function (b) { return b !== g && b.size > g.size && g.has.every(function (x, i) { return !x || b.has[i]; }); })
+        .sort(function (a, b) { return b.hosts.length - a.hosts.length || b.size - a.size; })[0];
+      g.full = !above;
+      g.missing = above ? out.cols.filter(function (c, i) { return above.has[i] && !g.has[i]; }).map(function (c) { return c.label; }) : [];
+      g.hosts.sort();
+    });
+    out.groups = groups.sort(function (a, b) { return (b.full ? 1 : 0) - (a.full ? 1 : 0) || b.hosts.length - a.hosts.length; });
+    real.forEach(function (h) { if (h.f && (!out.from || h.f < out.from)) out.from = h.f; if (h.l > out.to) out.to = h.l; });
+    var slack = Math.max((out.to - out.from) * 0.1, 600000);
+    real.forEach(function (h) {
+      if (h.f && h.f - out.from > slack) out.late.push({ n: h.n, at: h.f });
+      if (h.l && out.to - h.l > slack) out.early.push({ n: h.n, at: h.l });
+    });
+    out.late.sort(function (a, b) { return b.at - a.at; }); out.early.sort(function (a, b) { return a.at - b.at; });
+    return out;
+  }
+
+  /**
+   * hostState(needs, hc, value) -> null, or { state, why } when a host typed under "I have" sends nothing the question reads.
+   * Only when the rows of check 2 carry the sources of each host.
+   */
+  function hostState(n, hc, value) {
+    if (!hc || !hc.hosts || !hc.hosts.length || !n || n.blocked || !n.idx.length) return null;
+    var names = String(value || '').split(',').map(function (x) { return x.trim(); }).filter(function (x) { return x && !/[*?]/.test(x); });
+    if (!names.length) return null;
+    var by = {}; hc.hosts.forEach(function (h) { by[shortHost(h.n)] = h; });
+    var gone = [], lacks = [];
+    names.forEach(function (nm) {
+      var h = by[shortHost(nm)];
+      if (!h) { gone.push(nm); return; }
+      if (!hc.withSources) return;
+      if (!h.s.some(function (i) { return n.idx.some(function (set) { return covers(set, hc.pats[i]); }); })) lacks.push(nm);
+    });
+    if (!gone.length && !lacks.length) return null;
+    var parts = [];
+    if (gone.length) parts.push(listOf(gone) + ' sent no events at all in the window that was checked.');
+    if (lacks.length) parts.push(listOf(lacks) + ' sent nothing to ' + n.idx.join(', ') + '.');
+    return { state: gone.length + lacks.length === names.length ? 'blind' : 'partial', why: parts.join(' ') + ' An empty result proves nothing.', host: true };
+  }
+
+  PB.coverage = { readHosts: readHosts, hostView: hostView, hostState: hostState, shortHost: shortHost, read: read, needs: needs, judge: judge, summary: summary, covers: covers, codesIn: codesIn, family: family };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ui/widgets.js */
@@ -5807,8 +6382,8 @@ PB.BUILD = 'offline';
   ui.stamp = function () { return PB.time.fmt(Date.now()).replace(/[: ]/g, '-'); };
 
   /* ---- shell ---- */
-  var NAV = [['questions', 'Questions'], ['log', 'Case log'], ['timeline', 'Timeline'], ['setup', 'Case setup']];
-  var TITLES = { questions: 'Questions', log: 'Case log', timeline: 'Timeline', setup: 'Case setup', platforms: 'About' };
+  var NAV = [['questions', 'Questions'], ['log', 'Case log'], ['timeline', 'Timeline'], ['coverage', 'Coverage'], ['setup', 'Case setup']];
+  var TITLES = { questions: 'Questions', log: 'Case log', timeline: 'Timeline', setup: 'Case setup', coverage: 'Coverage', platforms: 'About' };
   var SUN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   var MOON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   /** 'dark' or 'light': what a person picked, or what the system asks for when they picked nothing. */
@@ -5833,7 +6408,7 @@ PB.BUILD = 'offline';
       '<button type="button" class="btn quiet theme" id="theme" data-act="theme" aria-label="' + (dark ? 'Switch to the light theme' : 'Switch to the dark theme') + '" title="' + (dark ? 'Light theme' : 'Dark theme') + '">' + (dark ? SUN : MOON) + '</button></div></header>';
   };
   ui.footer = function () {
-    return '<footer class="foot">' + e(PB.APP_NAME) + ' ' + e(PB.VERSION) + (PB.BUILD === 'offline' ? ', offline copy' : '') + '. <a href="#/platforms">About and sources</a></footer>';
+    return '<footer class="foot">' + e(PB.APP_NAME) + ' ' + e(PB.VERSION) + (PB.BUILD === 'offline' ? ', offline copy' : '') + '. <a href="#/platforms">About</a> <a href="' + (ui.REPO || 'https://github.com/0xSultan/pivotbook') + '" target="_blank" rel="noopener noreferrer">GitHub</a></footer>';
   };
 
   var composing = false, touched = null;
@@ -5923,6 +6498,171 @@ PB.BUILD = 'offline';
     }
     ui.render();
   };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ui/coverage.js */
+/* The Coverage page: what this case can answer with the telemetry it has, and what to turn on for the rest. Reads what check 3 found. */
+(function (root) {
+  'use strict';
+  var PB = root.PB, ui = PB.ui, e = PB.esc, C = PB.content, V = PB.coverage;
+  function st() { return ui.st(); }
+  var memo = { key: '', out: null };
+  var NAMES = { ready: 'Ready', partial: 'Partial', blind: 'Blind' };
+
+  /** The judgement of every question against the pasted coverage, or null when none was pasted. Worked out once per profile and paste. */
+  ui.cover = function () {
+    var s = st(), cov = s.cas.coverage;
+    if (!cov || !cov.rows || !cov.rows.length) return null;
+    var p = s.profile, key = cov.at + '|' + cov.rows.length + '|' + JSON.stringify([p.sources, p.fields, p.indexPattern, p.evidence]);
+    if (memo.key !== key) {
+      var sum = V.summary(p, cov, C.evidenceOf ? C.evidenceOf(p) : p.evidence), map = {};
+      sum.list.forEach(function (x) { map[x.q.id] = x.j; });
+      memo = { key: key, out: { sum: sum, map: map, cov: cov } };
+    }
+    return memo.out;
+  };
+  var hmemo = { key: '', out: null };
+  /** What check 2 found, grouped: hosts that send less than the others, start late or stop early. Null when nothing was pasted. */
+  ui.hostCover = function () {
+    var s = st(), hc = s.cas.hostcov;
+    if (!hc || !hc.hosts || !hc.hosts.length) return null;
+    var key = hc.at + '|' + hc.hosts.length + '|' + JSON.stringify(s.profile.sources);
+    if (hmemo.key !== key) hmemo = { key: key, out: { hc: hc, view: V.hostView(s.profile, hc) } };
+    return hmemo.out;
+  };
+  /** The state of one question, for its card: null when nothing was pasted or the question is outside the evidence ticked.
+      A host typed under "I have" that sends nothing the question reads comes first, since it is about this very query. */
+  ui.coverOf = function (q) {
+    var s = st(), c = ui.cover(), base = c ? c.map[q.id] || null : null;
+    var hc = s.cas.hostcov, host = String((s.cas.values || {}).host || '').trim();
+    if (hc && host && (!base || base.state !== 'blind') && ui.q && ui.q.usedKeys(q).indexOf('host') >= 0) {
+      var o = V.hostState(V.needs(q, s.profile), hc, host);
+      if (o) return o;
+    }
+    return base;
+  };
+  ui.coverName = function (state) { return NAMES[state] || ''; };
+
+  function nowText(g) {
+    if (g.narrow) return 'On ' + g.narrow.hosts + ' of ' + g.narrow.of + ' hosts';
+    if (g.sig.source) return 'Not collected';
+    if (/^column:/.test(g.sig.id)) return 'Empty on the events seen';
+    return 'Not seen';
+  }
+  function gapRows(sum) {
+    return sum.gaps.map(function (g) {
+      var first = C.questionById(g.ids[0]), n = g.blind + g.partial;
+      var label = g.sig.label + (g.sig.codes && g.sig.codes.length && /^\d/.test(g.sig.codes[0]) ? ' (' + g.sig.codes.join(', ') + ')' : '');
+      var how = [g.sig.make, g.sig.ship].filter(Boolean).join(' ');
+      var meta = [g.sig.scope, g.sig.volume ? g.sig.volume + ' volume' : '', g.sig.rare ? 'Rare event: absent can mean nothing happened' : ''].filter(Boolean).join('. ');
+      return { label: label, now: nowText(g), how: how, meta: meta, n: n, blind: g.blind, partial: g.partial, first: first, ids: g.ids };
+    });
+  }
+  /** The list as plain text, for a message to whoever runs the log collection. */
+  function clientText(c) {
+    var t = c.sum.total, out = ['Telemetry coverage, read ' + PB.time.fmt(c.cov.at).slice(0, 16) + ' UTC' + (c.cov.from && c.cov.to ? ', window ' + c.cov.from + ' to ' + c.cov.to : ''),
+      'Investigation questions: ' + t.ready + ' ready, ' + t.partial + ' partial, ' + t.blind + ' blind, of ' + c.sum.list.length + '.', '', 'To turn on, most useful first:'];
+    gapRows(c.sum).forEach(function (r, i) {
+      out.push((i + 1) + '. ' + r.label + '. Now: ' + r.now.toLowerCase() + '. Opens ' + r.n + (r.n === 1 ? ' question' : ' questions') + '.');
+      if (r.how) out.push('   How: ' + r.how);
+      if (r.meta) out.push('   ' + r.meta + '.');
+    });
+    var hh = ui.hostCover(), hl = hh ? hostLines(hh) : [];
+    if (hl.length) { out.push('', 'Hosts that send less than the others:'); hl.forEach(function (x) { out.push(x); }); }
+    return out.join('\n');
+  }
+  function hostLines(h) {
+    var v = h.view, out = [];
+    v.groups.filter(function (g) { return !g.full; }).forEach(function (g) { out.push('- ' + g.hosts.join(', ') + ': no ' + g.missing.join(', ') + '.'); });
+    v.late.forEach(function (x) { out.push('- ' + x.n + ': first event ' + PB.time.fmt(x.at).slice(0, 16) + ', later than the others.'); });
+    v.early.forEach(function (x) { out.push('- ' + x.n + ': last event ' + PB.time.fmt(x.at).slice(0, 16) + ', earlier than the others.'); });
+    return out;
+  }
+  function names(list, max) { return list.slice(0, max).join(', ') + (list.length > max ? ' and ' + (list.length - max) + ' more' : ''); }
+
+  function hostHtml(h) {
+    if (!h) return '<h2 class="sec">By host</h2><p class="empty" id="host-empty">Hosts not read yet. In Case setup, run check 2, Which hosts report, and paste its rows. <a href="#/setup" data-act="go-hosts">Open check 2</a></p>';
+    var v = h.view, hc = h.hc;
+    var html = '<h2 class="sec">By host</h2><p class="status good" id="host-read">Read ' + e(PB.time.fmt(hc.at).slice(0, 16)) + ' UTC: ' + v.n + (v.n === 1 ? ' host' : ' hosts') + ' with a host log' +
+      (v.other.length ? ', ' + v.other.length + ' other ' + (v.other.length === 1 ? 'name' : 'names') : '') + '. <a href="#/setup" data-act="go-hosts">Paste again</a></p>';
+    if (!hc.withSources) html += '<p class="banner">The pasted rows have no sources column, so only the first and last event of each host are judged. Run the first form of check 2 to see which logs each host sends.</p>';
+    else if (!v.cols.length) html += '<p class="banner">None of the indexes these hosts send to is a host log in the profile. Fill the profile from check 1 first.</p>';
+    else {
+      var less = v.groups.filter(function (g) { return !g.full; });
+      html += '<p class="intro">' + (less.length ? 'Hosts that send less than the others come after the full groups.' : 'Every host sends the same logs as the others of its kind.') + '</p>' +
+        '<div class="scroll"><table class="cov" id="cov-hosts"><thead><tr><th scope="col">Hosts</th>' + v.cols.map(function (c) { return '<th scope="col" class="mono">' + e(c.label) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        v.groups.map(function (g, i) {
+          var open = !!ui.covOpen['h' + i], many = g.hosts.length > 8;
+          return '<tr class="' + (g.full ? '' : 'less') + '"><th scope="row">' + (g.full ? '' : '<span class="chip partial">Sends less</span> ') + '<b>' + g.hosts.length + (g.hosts.length === 1 ? ' host' : ' hosts') + '</b> ' +
+            '<span class="hostnames mono">' + e(many && !open ? names(g.hosts, 8) : g.hosts.join(', ')) + '</span>' +
+            (many ? ' <button type="button" class="link" data-act="cov-open" data-i="h' + i + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'Show fewer' : 'Show all') + '</button>' : '') + '</th>' +
+            g.has.map(function (x, k) { return x ? '<td class="c yes">Seen</td>' : '<td class="c ' + (g.missing.indexOf(v.cols[k].label) >= 0 ? 'no">Not seen' : 'na">') + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    if (v.late.length || v.early.length) {
+      html += '<h3 class="sub">Start late or stop early</h3><div class="scroll"><table class="cov narrow" id="cov-late"><thead><tr><th scope="col">Host</th><th scope="col">First event</th><th scope="col">Last event</th></tr></thead><tbody>' +
+        v.late.map(function (x) { return '<tr><th scope="row" class="mono">' + e(x.n) + '</th><td class="late">' + e(PB.time.fmt(x.at).slice(0, 16)) + '</td><td></td></tr>'; }).join('') +
+        v.early.map(function (x) { return '<tr><th scope="row" class="mono">' + e(x.n) + '</th><td></td><td class="late">' + e(PB.time.fmt(x.at).slice(0, 16)) + '</td></tr>'; }).join('') +
+        '</tbody></table></div><p class="hint">The others run from ' + e(PB.time.fmt(v.from).slice(0, 16)) + ' to ' + e(PB.time.fmt(v.to).slice(0, 16)) + '. Outside its own first and last event a host has no evidence.</p>';
+    }
+    if (v.other.length) html += '<p class="hint" id="host-other">' + v.other.length + ' other ' + (v.other.length === 1 ? 'name' : 'names') + ' with no host log: <span class="mono">' + e(names(v.other, 6)) + '</span>. Usually pod names, addresses or devices named in a feed.</p>';
+    return html;
+  }
+
+  ui.pages.coverage = function () {
+    var c = ui.cover(), h = ui.hostCover();
+    var html = '<div class="pad"><h1>Coverage</h1><p class="intro">What this case can answer with the telemetry it has, and what to turn on for the rest.</p>';
+    if (!c) {
+      return html + '<p class="empty">' + (h ? 'Event types not read yet.' : 'Nothing read yet.') + ' In Case setup, run check 3, What is actually logged, and paste its rows. <a href="#/setup" data-act="go-logged">Open check 3</a></p>' + (h ? hostHtml(h) : '') + '</div>';
+    }
+    var t = c.sum.total, cov = c.cov, n = c.sum.list.length, copied = ui.msg['copied-cov']; delete ui.msg['copied-cov'];
+    html += '<p class="status good" id="cov-read">Read ' + e(PB.time.fmt(cov.at).slice(0, 16)) + ' UTC: ' + cov.rows.length + ' event types in ' + cov.indexes + (cov.indexes === 1 ? ' index' : ' indexes') +
+      (cov.from && cov.to ? ', window ' + e(cov.from) + ' to ' + e(cov.to) : '') + '. <a href="#/setup" data-act="go-logged">Paste again</a></p>';
+    if (!cov.cols) html += '<p class="banner">The pasted rows have no command line, parent and hash counts, so those are not judged. Run the first form of check 3 to include them.</p>';
+    html += '<div class="cov-tiles"><div class="cov-tile r"><b id="cov-ready">' + t.ready + '</b><span>Ready</span><small>The events it reads were seen.</small></div>' +
+      '<div class="cov-tile p"><b id="cov-partial">' + t.partial + '</b><span>Partial</span><small>It runs, but an event or a column is missing.</small></div>' +
+      '<div class="cov-tile b"><b id="cov-blind">' + t.blind + '</b><span>Blind</span><small>Nothing it reads was seen. An empty result proves nothing.</small></div></div>' +
+      '<p class="hint">' + n + ' questions for the evidence ticked on the Questions page.</p>';
+
+    var mx = 1; c.sum.tactics.forEach(function (x) { mx = Math.max(mx, x.ready + x.partial + x.blind); });
+    // drawn as SVG: the page's content policy allows no inline styles
+    var bar = function (x) {
+      var at = 0, out = '<svg class="cbar" viewBox="0 0 100 12" preserveAspectRatio="none" role="img" aria-label="' + x.ready + ' ready, ' + x.partial + ' partial, ' + x.blind + ' blind">';
+      [['r', x.ready], ['p', x.partial], ['b', x.blind]].forEach(function (k) {
+        var wd = 100 * k[1] / mx;
+        if (wd) out += '<rect class="' + k[0] + '" x="' + at.toFixed(2) + '" y="0" width="' + wd.toFixed(2) + '" height="12"/>';
+        at += wd;
+      });
+      return out + '</svg>';
+    };
+    html += '<h2 class="sec">By tactic</h2><div class="scroll"><table class="cov" id="cov-tactics"><thead><tr><th scope="col">MITRE ATT&amp;CK tactic</th><th scope="col" class="num">Ready</th><th scope="col" class="num">Partial</th><th scope="col" class="num">Blind</th><th scope="col">Share</th></tr></thead><tbody>' +
+      c.sum.tactics.map(function (x) {
+        return '<tr><th scope="row"><a href="#/questions/' + e(x.id) + '">' + e(x.label) + '</a></th><td class="num">' + x.ready + '</td><td class="num">' + x.partial + '</td><td class="num">' + x.blind + '</td>' +
+          '<td>' + bar(x) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+
+    var rows = gapRows(c.sum);
+    html += '<h2 class="sec">What to turn on</h2>';
+    if (!rows.length) html += '<p class="empty">Nothing to turn on: every question found the events it reads.</p>';
+    else {
+      html += '<p class="intro">Most useful first. Not seen means no such event in the window that was checked.</p>' +
+        '<div class="scroll"><table class="cov" id="cov-gaps"><thead><tr><th scope="col">Telemetry</th><th scope="col">Now</th><th scope="col">How to get it</th><th scope="col">Where, and how much</th><th scope="col" class="num">Opens</th></tr></thead><tbody>' +
+        rows.map(function (r, i) {
+          var open = !!ui.covOpen[i];
+          var list = open ? '<ul class="covq">' + r.ids.map(function (id) { var q = C.questionById(id); return q ? '<li><a href="#/questions/' + e(ui.q.homeOf(q)) + '/' + e(q.id) + '">' + e(q.title) + '</a></li>' : ''; }).join('') + '</ul>' : '';
+          return '<tr><th scope="row">' + e(r.label) + list + '</th><td><span class="chip ' + (r.now === 'Not seen' || r.now === 'Not collected' ? 'blind' : 'partial') + '">' + e(r.now) + '</span></td><td class="how">' + e(r.how) + '</td><td class="meta">' + e(r.meta) + '</td>' +
+            '<td class="num"><button type="button" class="link" data-act="cov-open" data-i="' + i + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + r.n + (r.n === 1 ? ' question' : ' questions') + '</button></td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<div class="row tight">' + ui.btn(copied ? 'Copied' : 'Copy this list as text', 'cov-copy', { cls: 'primary' }) + '<span class="hint">For whoever runs the log collection. Counts only, no event content.</span></div>';
+    }
+
+    return html + hostHtml(h) + '</div>';
+  };
+
+  ui.covOpen = {};
+  ui.actions['cov-open'] = function (el) { var i = el.getAttribute('data-i'); ui.covOpen[i] = !ui.covOpen[i]; ui.render(); };
+  ui.actions['cov-copy'] = function () { var c = ui.cover(); if (!c) return; ui.copy(clientText(c)); ui.msg['copied-cov'] = true; ui.render(); };
+  ui.coverText = clientText;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ui/questions.js */
@@ -6051,8 +6791,7 @@ PB.BUILD = 'offline';
     var s = st(), t = s.cas.time, p = s.profile, keys = keysInUse(), have = haveNow();
     var html = '<section class="looking" aria-label="This case"><div class="row evid"><strong>Evidence in this case</strong>' +
       C.EVIDENCE.map(function (ev) { return ui.check({ id: 'ev-' + ev[0], label: ev[1], path: 'profile.evidence.' + ev[0], value: !!(p.evidence || {})[ev[0]] }); }).join('') +
-      '<span class="hint">Only questions for what is ticked are shown.</span>' +
-      '<span class="push">' + ui.check({ id: 'show-codes', label: 'Show MITRE codes', path: 'profile.showCodes', value: p.showCodes !== false }) + '</span></div>';
+      '<span class="hint">Only questions for what is ticked are shown.</span></div>';
     html += '<div class="row"><div class="fld"><span>Time</span>' + ui.seg('Time mode', 'time-mode', [['window', 'Window'], ['around', 'Around a time'], ['last', 'Last days']], t.mode) + '</div>';
     if (t.mode === 'window') {
       html += ui.timeField('from', 'From') + ui.timeField('to', 'To') +
@@ -6266,14 +7005,15 @@ PB.BUILD = 'offline';
   }
 
   function card(q, open) {
-    var s = st(), b = built(q), starred = s.starred.indexOf(q.id) >= 0;
+    var s = st(), b = built(q), starred = s.starred.indexOf(q.id) >= 0, cv = ui.coverOf ? ui.coverOf(q) : null;
     var head = '<div class="card-head"><h3><button type="button" class="card-title" data-act="q-toggle" data-q="' + e(q.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + e(q.title) + '</button></h3>' +
-      (b.blocked ? '<span class="chip blocked">Needs a source</span>' : ui.tag(q)) +
+      (b.blocked ? '<span class="chip blocked">Needs a source</span>' : (cv && cv.state !== 'ready' ? '<span class="chip ' + cv.state + '">' + ui.coverName(cv.state) + '</span>' : '') + ui.tag(q)) +
       '<button type="button" class="star' + (starred ? ' on' : '') + '" data-act="q-star" data-q="' + e(q.id) + '" aria-pressed="' + (starred ? 'true' : 'false') + '" aria-label="' + (starred ? 'Remove star' : 'Star this question') + '">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button></div>';
     var sub = b.blocked
       ? '<p class="card-sub">Blocked: your profile has no source for ' + e(b.blocked) + '. <a href="#/setup" data-act="go-sources">Add one in Case setup</a></p>'
       : '<p class="card-sub">Uses ' + e(String(q.uses).replace(/^The /, 'the ')) + '. Reads ' + e(q.reads) + '.</p>';
+    if (cv && !b.blocked && (cv.state !== 'ready' || open)) sub += '<p class="card-cov ' + cv.state + '"><span class="lbl-in">Coverage</span> ' + e(cv.why) + (cv.state === 'ready' ? '' : ' <a href="#/coverage">' + (cv.host ? 'By host' : 'What to turn on') + '</a>') + '</p>';
     sub += techLine(q);
     if (!open) return '<article class="card' + (b.blocked ? ' is-blocked' : '') + '" id="q-' + e(q.id) + '">' + head + sub + '</article>';
 
@@ -6348,7 +7088,13 @@ PB.BUILD = 'offline';
 
   /* ---------- group pages ---------- */
 
-  function legend() {
+  /** The heading of a list of questions, with the switch for MITRE codes at its right end. */
+  function head(title) {
+    return '<div class="h1row"><h1>' + e(title) + '</h1><span class="codes">' + ui.check({ id: 'show-codes', label: 'MITRE codes', path: 'profile.showCodes', value: st().profile.showCodes !== false }) + '</span></div>';
+  }
+  /** Says what the tag means, and only where a question on the page carries one. */
+  function legend(list) {
+    if (list && !list.some(function (q) { return ui.tag(q); })) return '';
     return '<p class="legend">A tag marks a question that was not run on real data with a setup like your profile. What was run, and what came back, is under About this query.</p>';
   }
 
@@ -6404,17 +7150,17 @@ PB.BUILD = 'offline';
     if (q) {
       var names = function (x) { return (x.attack || []).map(function (id) { var t = C.technique(id); return t ? id + ' ' + t.name : id; }).join(' '); };
       var found = visible().filter(function (x) { return (x.title + ' ' + x.reads + ' ' + x.uses + ' ' + x.id + ' ' + names(x)).toLowerCase().indexOf(q) >= 0; });
-      return '<h1>Search</h1><p class="intro">' + found.length + ' of ' + visible().length + ' questions match "' + e(s.ui.search) + '".</p>' + legend() + cards(found, r);
+      return head('Search') + '<p class="intro">' + found.length + ' of ' + visible().length + ' questions match "' + e(s.ui.search) + '".</p>' + legend(found) + cards(found, r);
     }
     if (cur === 'mine') return mineHtml();
     if (cur === 'starred') {
       var starred = C.questions.filter(function (x) { return s.starred.indexOf(x.id) >= 0; });
-      return '<h1>Starred</h1><p class="intro">Questions you marked, kept in this browser.</p>' + legend() + (starred.length ? cards(starred, r) : '<p class="empty">No stars yet. Use the star on any question.</p>');
+      return head('Starred') + '<p class="intro">Questions you marked, kept in this browser.</p>' + legend(starred) + (starred.length ? cards(starred, r) : '<p class="empty">No stars yet. Use the star on any question.</p>');
     }
     var list = listOf(cur, have), hg = have ? C.groupById(have) : null, g = cur === 'all' ? null : C.groupById(cur);
     var title = g ? g.title : (hg ? hg.title : 'All questions');
     var intro = g ? g.intro : (hg ? hg.intro : 'Every question for the evidence ticked above. Pick a tactic on the left, or click a name under I have.');
-    var html = '<h1>' + e(title) + '</h1><p class="intro">' + e(intro) + '</p>';
+    var html = head(title) + '<p class="intro">' + e(intro) + '</p>';
     if (g && hg) {
       html += '<p class="filter-note">Only questions for <strong>' + e(hg.title.replace(/^An? /, function (m) { return m.toLowerCase(); })) + '</strong>. ' +
         '<button type="button" class="link" data-act="have" data-v="' + e(hg.id) + '">Show all of ' + e(g.title) + '</button></p>';
@@ -6424,7 +7170,7 @@ PB.BUILD = 'offline';
     var tech = g ? techNow(cur, list) : '';
     if (g && C.kindOf(cur) === 'tactic') html += techBar(cur, list, tech);
     if (tech) list = list.filter(function (x) { return C.techniquesFor(x, cur).indexOf(tech) >= 0; });
-    return html + legend() + cards(list, r);
+    return html + legend(list) + cards(list, r);
   }
 
   /**
@@ -7067,6 +7813,18 @@ PB.BUILD = 'offline';
     return out.length ? '<h4>Write down what you see</h4><div class="row">' + out.join('') + '</div>' : '';
   }
 
+  /** The query of a check as it is shown and copied. With no time window on the Questions page, the dates written down in check 1 are the window. */
+  function ckBuild(c, i) {
+    var s = st(), one = c.queries[i], ck = s.cas.checks || {}, fromEv = false;
+    var b = PB.parts.build({ esql: one.esql }, { profile: s.profile, values: {}, time: s.cas.time, opts: {}, lang: 'esql' });
+    if (!c.wide && b.missing.length && PB.time.parse(ck.evidenceFrom) != null && PB.time.parse(ck.evidenceTo) != null) {
+      var t = { mode: 'window', from: ck.evidenceFrom, to: ck.evidenceTo, zone: 'utc' };
+      var b2 = PB.parts.build({ esql: one.esql }, { profile: s.profile, values: {}, time: t, opts: {}, lang: 'esql' });
+      if (!b2.missing.length) { b = b2; fromEv = true; }
+    }
+    return { b: b, fromEv: fromEv };
+  }
+
   function checkHtml(c) {
     var s = st(), open = !!s.ui.checkOpen[c.id];
     var head = '<div class="card-head"><h3><button type="button" class="card-title" data-act="ck-toggle" data-c="' + e(c.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + c.n + '. ' + e(c.title) + '</button></h3>' + ui.chip(c.status) + '</div>';
@@ -7074,13 +7832,7 @@ PB.BUILD = 'offline';
     if (!open) return '<article class="card" id="ck-' + e(c.id) + '">' + head + sub + '</article>';
     var body = '';
     c.queries.forEach(function (one, i) {
-      var b = PB.parts.build({ esql: one.esql }, { profile: s.profile, values: {}, time: s.cas.time, opts: {}, lang: 'esql' });
-      // No time window chosen on the Questions page yet: the dates written down in check 1 are the window.
-      var ck = s.cas.checks || {}, fromEv = false;
-      if (!c.wide && b.missing.length && PB.time.parse(ck.evidenceFrom) != null && PB.time.parse(ck.evidenceTo) != null) {
-        var b2 = PB.parts.build({ esql: one.esql }, { profile: s.profile, values: {}, time: { mode: 'window', from: ck.evidenceFrom, to: ck.evidenceTo, zone: 'utc' }, opts: {}, lang: 'esql' });
-        if (!b2.missing.length) { b = b2; fromEv = true; }
-      }
+      var cb = ckBuild(c, i), b = cb.b, fromEv = cb.fromEv;
       var key = c.id + '-' + i, copied = ui.msg['copied-' + key]; delete ui.msg['copied-' + key];
       var win = c.wide ? { rel: true, days: 3650 } : b.win;
       var link = b.blocked || (!c.wide && b.missing.length) ? '' : PB.kibana.discover(s.profile.kibana, { lang: 'esql', query: b.text, win: win, timeField: s.profile.timeField });
@@ -7094,8 +7846,27 @@ PB.BUILD = 'offline';
     body += (c.look ? '<p>' + e(c.look) + '</p>' : '') + (c.fallback ? '<p class="hint">' + e(c.fallback) + '</p>' : '') + writeDown(c);
     if (c.id === 'sources') body += '<div class="pastebox"><h4>Fill the profile from this check</h4><ol class="steps"><li>Run the query in Discover with the time picker set wide.</li>' +
       '<li>Tick the box at the top left of the result table. It selects every row.</li><li>Open <b>Selected</b> and choose <b>Copy selection as text</b> or <b>Copy results as JSON</b>.</li>' +
-      '<li>Paste below. The preset, Sources and Field names update. Both tables are under The profile in full on this page.</li></ol><label class="fld"><span class="sr">Rows copied from Discover</span>' +
+      '<li>Paste below. The evidence dates, the preset, Sources and Field names update. Both tables are under The profile in full on this page.</li></ol><label class="fld"><span class="sr">Rows copied from Discover</span>' +
       '<textarea id="src-paste" class="in mono" rows="3" placeholder="Paste here" data-in="src-paste" spellcheck="false">' + e(srcText) + '</textarea></label>' + ui.note('detect') + '</div>';
+    if (c.id === 'hosts') {
+      var hv = ui.hostCover ? ui.hostCover() : null;
+      body += '<div class="pastebox"><h4>Read the hosts from this check</h4><ol class="steps"><li>Run the query in Discover over the window of the case.</li>' +
+        '<li>Tick the box at the top left of the result table. It selects every row.</li><li>Open <b>Selected</b> and choose <b>Copy results as JSON</b> or <b>Copy selection as text</b>.</li>' +
+        '<li>Paste below. Coverage then lists hosts that send less than the others, and a question warns when the host you typed sends nothing it reads.</li></ol><label class="fld"><span class="sr">Rows copied from Discover</span>' +
+        '<textarea id="host-paste" class="in mono" rows="3" placeholder="Paste here" data-in="host-paste" spellcheck="false">' + e(hostText) + '</textarea></label>' + ui.note('hostcov') +
+        (hv ? '<p class="status good" id="host-state">In use: ' + hv.view.n + (hv.view.n === 1 ? ' host' : ' hosts') + ' with a host log' + (hv.view.other.length ? ', ' + hv.view.other.length + ' other names' : '') + '. ' +
+          hv.view.groups.filter(function (g) { return !g.full; }).reduce(function (k, g) { return k + g.hosts.length; }, 0) + ' send less than the others, ' + (hv.view.late.length + hv.view.early.length) + ' start late or stop early. ' +
+          '<a href="#/coverage">Open Coverage</a> <button type="button" class="link" data-act="host-clear">Remove</button></p>' : '') + '</div>';
+    }
+    if (c.id === 'logged') {
+      var cv = ui.cover ? ui.cover() : null;
+      body += '<div class="pastebox"><h4>Read the coverage from this check</h4><ol class="steps"><li>Run the query in Discover over the window of the case.</li>' +
+        '<li>Tick the box at the top left of the result table. It selects every row.</li><li>Open <b>Selected</b> and choose <b>Copy selection as text</b> or <b>Copy results as JSON</b>.</li>' +
+        '<li>Paste below. Every question then says whether the events it reads were seen, and the Coverage page lists what to turn on.</li></ol><label class="fld"><span class="sr">Rows copied from Discover</span>' +
+        '<textarea id="cov-paste" class="in mono" rows="3" placeholder="Paste here" data-in="cov-paste" spellcheck="false">' + e(covText) + '</textarea></label>' + ui.note('coverage') +
+        (cv ? '<p class="status good" id="cov-state">In use: ' + cv.cov.rows.length + ' event types in ' + cv.cov.indexes + (cv.cov.indexes === 1 ? ' index' : ' indexes') + '. ' + cv.sum.total.ready + ' ready, ' + cv.sum.total.partial + ' partial, ' + cv.sum.total.blind + ' blind. ' +
+          '<a href="#/coverage">Open Coverage</a> <button type="button" class="link" data-act="cov-clear">Remove</button></p>' : '') + '</div>';
+    }
     return '<article class="card open" id="ck-' + e(c.id) + '">' + head + sub + '<div class="card-body">' + body + '</div></article>';
   }
 
@@ -7195,7 +7966,7 @@ PB.BUILD = 'offline';
   A['ck-copy'] = function (el) {
     var c = C.checks.filter(function (x) { return x.id === el.getAttribute('data-c'); })[0], i = parseInt(el.getAttribute('data-i'), 10) || 0;
     if (!c) return;
-    ui.copy(PB.parts.build({ esql: c.queries[i].esql }, { profile: st().profile, values: {}, time: st().cas.time, opts: {}, lang: 'esql' }).text);
+    ui.copy(ckBuild(c, i).b.text);
     ui.msg['copied-' + c.id + '-' + i] = true; ui.render();
   };
   A['p-checked'] = function () { var p = st().profile; p.checked = !p.checked; PB.store.saveLocal(); ui.render(); };
@@ -7223,7 +7994,7 @@ PB.BUILD = 'offline';
     PB.store.saveLocal();
     ui.say('profile', 'Loaded "' + preset.preset + '". Windows sources and field names were replaced.'); ui.render();
   };
-  var srcText = ''; // pasted rows stay in memory only
+  var srcText = '', covText = '', hostText = ''; // pasted rows stay in memory only
 
   /** Put what the pasted indexes mean into the profile: the preset, the index of every source, and the evidence ticks. */
   function applyDetected(d) {
@@ -7251,6 +8022,40 @@ PB.BUILD = 'offline';
     s.profile = PB.store.sanitizeProfile(next);
     PB.store.saveLocal();
   }
+  ui.binders['cov-paste'] = function (value) {
+    covText = value;
+    if (!String(value).trim()) { ui.render(); return; }
+    var r = PB.coverage.read(value);
+    if (r.error) { ui.say('coverage', r.error, true); ui.render(); return; }
+    var s = st(), c = C.checks.filter(function (x) { return x.id === 'logged'; })[0], win = c ? ckBuild(c, 0).b.win : null;
+    s.cas.coverage = { rows: r.rows, cols: r.cols, indexes: r.indexes, at: Date.now(),
+      from: win && win.from != null ? PB.time.fmt(win.from).slice(0, 16) : '', to: win && win.to != null ? PB.time.fmt(win.to).slice(0, 16) : '' };
+    PB.store.saveCase(); covText = '';
+    var cv = ui.cover(), known = cv.sum.list.some(function (x) { return x.j.idx.length; });
+    if (!known) ui.say('coverage', 'Read ' + r.rows.length + ' event types, and none of their indexes is a source in the profile. Fill the profile from check 1 first, then paste again.', true);
+    ui.render();
+  };
+  ui.binders['host-paste'] = function (value) {
+    hostText = value;
+    if (!String(value).trim()) { ui.render(); return; }
+    var r = PB.coverage.readHosts(value);
+    if (r.error) { ui.say('hostcov', r.error, true); ui.render(); return; }
+    st().cas.hostcov = { hosts: r.hosts, pats: r.pats, withSources: r.withSources, at: Date.now() };
+    PB.store.saveCase(); hostText = '';
+    ui.render();
+  };
+  A['host-clear'] = function () { st().cas.hostcov = null; PB.store.saveCase(); ui.render(); };
+  A['go-hosts'] = function () {
+    st().ui.checkOpen.hosts = true; PB.store.saveUi();
+    ui.after = function () { var n = root.document.getElementById('ck-hosts'); if (n) n.scrollIntoView({ block: 'start' }); };
+    if (root.location.hash === '#/setup') ui.render(); else root.location.hash = '#/setup';
+  };
+  A['cov-clear'] = function () { st().cas.coverage = null; PB.store.saveCase(); ui.render(); };
+  A['go-logged'] = function () {
+    st().ui.checkOpen.logged = true; PB.store.saveUi();
+    ui.after = function () { var n = root.document.getElementById('ck-logged'); if (n) n.scrollIntoView({ block: 'start' }); };
+    if (root.location.hash === '#/setup') ui.render(); else root.location.hash = '#/setup';
+  };
   ui.binders['src-paste'] = function (value) {
     srcText = value;
     if (!String(value).trim()) { ui.render(); return; }
@@ -7259,6 +8064,15 @@ PB.BUILD = 'offline';
     var d = PB.paste.detect(r.names);
     if (!d.found.length) { ui.say('detect', 'Read ' + r.names.length + ' index names, and none is a log source this site knows by name. Fill in the sources by hand in the profile.', true); ui.render(); return; }
     applyDetected(d);
+    // the dates the evidence covers come from the same rows: the first and last event of the log sources found
+    var pats = Object.keys(d.sources).map(function (k) { return d.sources[k]; }).filter(Boolean);
+    var sp = PB.paste.span(value, function (pt) { return pats.some(function (x) { return PB.coverage.covers(x, pt); }); }, st().profile.displayZone === 'utc'), spanSaid = '';
+    if (sp) {
+      var ck = st().cas.checks;
+      ck.evidenceFrom = PB.time.fmt(Math.floor(sp.from / 1000) * 1000, 'utc'); ck.evidenceTo = PB.time.fmt(Math.floor(sp.to / 1000) * 1000 + 1000, 'utc');
+      PB.store.saveCase();
+      spanSaid = ' Evidence runs from ' + ck.evidenceFrom + ' to ' + ck.evidenceTo + ' UTC, filled in above.' + (sp.exact ? '' : ' Times copied as text are read as Kibana showed them: copy as JSON for exact UTC.');
+    }
     srcText = '';
     var label = {};
     C.SOURCE_LABELS.concat(C.CLOUD_SOURCE_LABELS).forEach(function (x) { label[x[0]] = x[1]; });
@@ -7266,7 +8080,7 @@ PB.BUILD = 'offline';
     var lacks = Object.keys(d.sources).filter(function (k) { return !d.sources[k]; }).map(function (k) { return label[k] || k; });
     var preset = C.profiles.filter(function (x) { return x.id === d.preset; })[0];
     ui.say('detect', 'Read ' + r.names.length + ' index names. ' + (preset ? 'Preset: ' + preset.preset + '. ' : 'No Windows log source was recognised, so those sources are as they were. ') +
-      'Filled: ' + has.join(', ') + '.' + (lacks.length ? ' Not in this case: ' + lacks.join(', ') + '.' : '') + (d.cloud ? '' : ' No cloud logs.') + ' Check the profile on the right.');
+      'Filled: ' + has.join(', ') + '.' + (lacks.length ? ' Not in this case: ' + lacks.join(', ') + '.' : '') + (d.cloud ? '' : ' No cloud logs.') + spanSaid + ' Check the profile on the right.');
     ui.render();
   };
   function setCloud(layout, prefix) {
@@ -7289,36 +8103,33 @@ PB.BUILD = 'offline';
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ui/platforms.js */
-/* The About page, reached from the foot of every page: what is covered, the offline copy, what the site relies on, and its rules. */
+/* The About page, reached from the foot of every page: what it is, where the source is, and what it covers. */
 (function (root) {
   'use strict';
   var PB = root.PB, ui = PB.ui, e = PB.esc, C = PB.content;
 
+  var REPO = 'https://github.com/0xSultan/pivotbook';
+  var CODE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg>';
+  var DOWN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+  ui.REPO = REPO;
+
   ui.pages.platforms = function () {
-    var notHere = C.questions.filter(function (q) { return C.notRun(q, PB.store.state.profile); }).length;
-    var plats = C.platforms.map(function (p) {
-      return '<article class="tile"><div class="tile-head"><h3>' + e(p.name) + '</h3><span class="chip ' + (p.state === 'Available' ? 'tested' : 'plain') + '">' + e(p.state) + '</span></div><p>' + e(p.text) + '</p></article>';
-    }).join('');
-    var offline = PB.BUILD === 'offline'
-      ? '<p>You are using the offline copy: one HTML file with everything inside it. It makes no network requests. To update it, download a newer one from the site.</p>'
-      : '<p>For a lab or a network with no internet: one HTML file with everything inside it, fonts included. Save it, carry it over, open it in any current browser. It works from a file share or a USB stick, and it makes no network requests.</p>' +
-        '<div class="row tight"><a class="btn primary" href="pivotbook-offline.html" download="pivotbook-offline.html">Download the offline copy</a><span class="hint">Version ' + e(PB.VERSION) + '. Case files, profiles and query exports work the same in both.</span></div>';
-    var tbl = function (rows, a, b) {
-      return '<div class="scroll"><table class="t"><thead><tr><th scope="col" class="w-half">' + a + '</th><th scope="col">' + b + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-    };
-    var ran = C.questions.filter(function (q) { return q.status === 'tested'; }).length;
+    var later = C.platforms.filter(function (p) { return p.state !== 'Available'; }).map(function (p) { return p.name; });
+    var row = function (a, b) { return '<tr><th scope="row">' + a + '</th><td>' + b + '</td></tr>'; };
     return '<div class="pad"><h1>About</h1>' +
-      '<div class="tiles">' + plats + '</div>' +
-      '<h2 class="sec">Where the questions stand</h2><p class="intro">' + C.questions.length + ' questions and ' + C.checks.length + ' setup checks. ' + ran + ' questions were run on real data, and ' +
-      (notHere ? notHere + ' carry a tag because they were not run with a setup like your profile.' : 'all of them with a setup like your profile.') +
-      ' Before a release every ES|QL form is parsed by Elastic\'s own parser and every KQL form by Kibana\'s own grammar, for every profile and option. ' +
-      'A field that your data lacks still stops ES|QL with an unknown column error: the KQL form does not have that problem.</p>' +
-      '<h2 class="sec">Offline use</h2>' + offline +
-      '<h2 class="sec">Sources this site relies on</h2>' + tbl(C.relies.map(function (r) { return '<tr><th scope="row">' + e(r.name) + '</th><td>' + e(r.use) + '</td></tr>'; }).join(''), 'Project', 'What it is used for') +
-      '<p class="hint">Queries here are original to this site. No query text was copied from those projects.</p>' +
-      '<h2 class="sec">Test data</h2>' + tbl(C.testData.map(function (r) { return '<tr><th scope="row">' + e(r.name) + '<div class="sub">' + e(r.text) + '</div></th><td>' + e(r.state) + '</td></tr>'; }).join(''), 'Dataset', 'State') +
-      '<h2 class="sec">Rules this site keeps</h2><ol class="rules">' + C.rules.map(function (r) { return '<li>' + e(r) + '</li>'; }).join('') + '</ol>' +
-      '<p class="hint">Fonts: Inter and JetBrains Mono, both under the SIL Open Font License, served from this site and built into the offline copy. ' + e(PB.APP_NAME) + ' ' + e(PB.VERSION) + '.</p></div>';
+      '<p class="intro">An interactive ES|QL and KQL query builder for investigations in Kibana. It runs in your browser, and nothing you type is sent anywhere.</p>' +
+      '<div class="about-actions"><a class="btn primary" id="repo" href="' + REPO + '" target="_blank" rel="noopener noreferrer">' + CODE + 'Source on GitHub</a>' +
+      (PB.BUILD === 'offline' ? '' : '<a class="btn" href="pivotbook-offline.html" download="pivotbook-offline.html">' + DOWN + 'Download the offline copy</a>') + '</div>' +
+      '<div class="scroll"><table class="t about"><tbody>' +
+      row('Version', e(PB.VERSION) + (PB.BUILD === 'offline' ? ', offline copy' : '') + '. MIT licence.') +
+      row('Works with', 'Elastic and Kibana: ES|QL, with KQL as the fallback.') +
+      row('Covers', C.questions.length + ' questions and ' + C.checks.length + ' setup checks for Windows, Active Directory, Linux, Kubernetes, web and gateway logs, Entra ID and Azure.') +
+      row('Checked', 'Before a release every query form is parsed by Elastic\'s ES|QL parser and Kibana\'s KQL grammar. Run on real data on Elastic 9.1.') +
+      row('Offline', 'One HTML file with the fonts inside. It makes no network requests.') +
+      row('Planned', e(later.join(', ')) + '.') +
+      row('Report a problem', '<a href="' + REPO + '/issues" target="_blank" rel="noopener noreferrer">Open an issue on GitHub</a>') +
+      '</tbody></table></div>' +
+      '<p class="hint">ATT&amp;CK tactic and technique names and codes: (c) The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. Fonts: Inter and JetBrains Mono, SIL Open Font License.</p></div>';
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
